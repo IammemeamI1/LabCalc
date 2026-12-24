@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "LabCalc 实验试剂计算器",
+  "short_name": "LabCalc",
+  "description": "实验试剂本地计算与常用配方",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#176b62",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

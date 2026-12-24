@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="labcalc-shell" content="1.3.2"><meta name="theme-color" content="#176b62"><meta name="apple-mobile-web-app-title" content="LabCalc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>LabCalc 1.3.2</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#1b303a;--muted:#66767c;--line:#dce5e5;--accent:#176b62;--pale:#edf6f3;--bg:#f6f8f7} body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select{font:inherit;color:inherit} button{cursor:pointer;touch-action:manipulation} main{max-width:790px;margin:auto;padding:20px 20px 40px} header{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px} .brand{font-weight:800;font-size:24px;letter-spacing:-1px}.brand small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px} .quiet{color:var(--muted);font-size:12px} .tabs,.tools,.chips{display:flex;flex-wrap:wrap;gap:7px}.tabs{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tabs button,.tools button,.chips button{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;line-height:1.35;white-space:nowrap}.tabs button{font-weight:650}.tabs button.on{background:var(--accent);border-color:var(--accent);color:white}.tools button.on,.chips button.on{background:var(--pale);border-color:#91c9bd;color:var(--accent);font-weight:650}.tools{margin-bottom:14px}.workspace{border:1px solid var(--line);border-radius:16px;background:white;padding:22px;box-shadow:0 3px 15px #203b2c06} h1{font-size:20px;margin:0 0 4px} .desc{color:var(--muted);font-size:13px;margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 15px}.field{min-width:0}.wide{grid-column:1/-1} label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.inputrow{display:flex;gap:6px}.inputrow input{flex:1;width:0}.inputrow select{flex:0 0 auto;width:auto;max-width:49%}input,select{width:100%;height:44px;border:1px solid #cdd9d8;border-radius:8px;padding:7px 10px;background:#fff;min-width:0;font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid #70aaa0;outline-offset:1px}.chips{margin-top:8px}.chips button{font-size:12px;padding:6px 9px;min-height:32px}.result{margin-top:22px;border-radius:12px;background:var(--pale);padding:17px}.resulthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.resulthead strong{color:var(--accent);font-size:14px}.resulthead span{font-size:12px;color:var(--muted)} .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{background:white;padding:11px 12px;border-radius:8px;min-width:0}.item span{display:block;color:var(--muted);font-size:12px}.item b{font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}.note{margin:10px 0 0;color:#526960;font-size:12px}.error{color:#9c381e;background:#fff3ec;padding:11px;border-radius:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;align-items:center}.secondary{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}.secondary:disabled{opacity:.45;cursor:default}.status{font-size:12px;color:var(--muted)}.recipe{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.recipe .name{font-weight:650;overflow-wrap:anywhere}.recipe button{white-space:nowrap}.recipe .actions{margin:0}.qpcrTable{grid-column:1/-1;display:grid;gap:8px}.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,110px) 32px;gap:6px;align-items:center}.qrow button{padding:5px;border:1px solid var(--line);border-radius:7px;background:white}.qrow input{height:40px}.qtablehead{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}.mix{width:100%;border-collapse:collapse;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}.mix td,.mix th{padding:9px 4px;border-bottom:1px solid #cfe4dc;white-space:nowrap}.mix th:first-child,.mix td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}.mix th{font-weight:600;color:#536b63}.mix tr:last-child td{border:0}.foot{font-size:11px;color:var(--muted);margin:18px 0 0;text-align:center}@media(max-width:520px){main{padding:15px 12px 30px}.workspace{padding:15px}.tabs button,.tools button{padding:8px 10px;font-size:13px}.fields{gap:13px 9px}.brand{font-size:22px}.quiet{font-size:11px}.item{padding:9px}.item b{font-size:21px}.inputrow select{padding:6px;max-width:48%}.mix{font-size:12px}.mix th,.mix td{padding:7px 3px}} 
+
+/* Compact layout for lab bench use */
+main{max-width:960px;padding:12px 16px 18px}
+header{margin-bottom:10px}.brand{font-size:21px}
+.tabs,.tools,.chips{gap:5px}.tabs{padding-bottom:8px;margin-bottom:8px}.tools{margin-bottom:8px}
+.tabs button,.tools button{padding:6px 11px;font-size:13px}
+.workspace{padding:14px 17px;border-radius:12px}
+h1{font-size:18px;line-height:1.3;margin-bottom:3px}.desc{font-size:12px;margin:0 0 11px}
+.fields{gap:9px 13px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{font-size:12px;margin-bottom:4px}
+.inputrow{gap:5px;max-width:330px}
+.inputrow input{flex:1;max-width:150px}.inputrow select{max-width:none;min-width:66px;flex-shrink:1}
+input,select{height:36px;padding:5px 8px;font-size:16px}
+.chips{margin-top:5px}.chips button{font-size:12px;min-height:29px;padding:4px 8px;border-radius:7px}
+.volume-field{display:grid;grid-template-columns:minmax(190px,220px) minmax(0,1fr);align-items:end;gap:5px 12px}
+.volume-field .inputrow{max-width:220px}.volume-field .inputrow input{max-width:100px}
+.volume-field .chips{margin:0;align-items:center;align-self:end}
+.volume-field .chips button{min-height:30px}.volume-add-mark{flex:0 0 auto;font-size:19px;line-height:1;font-weight:700;color:var(--accent);padding:0 3px;align-self:center}
+.clear-volume{flex:0 0 auto;border:1px solid var(--line);background:white;font-size:12px;color:var(--muted);padding:4px 7px;border-radius:7px;white-space:nowrap}
+.result{margin-top:12px;padding:11px;border-radius:10px}
+.resulthead{margin-bottom:6px}.out{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}
+.item{padding:8px 10px}.item b{font-size:21px}.item span{font-size:11px}
+.note{margin:6px 0 0;font-size:11px;line-height:1.4}
+.actions{gap:6px;margin-top:8px}.secondary{padding:6px 10px;font-size:12px}
+.qpcrTable,.qrow{gap:5px}.qrow input{height:34px}
+.mix td,.mix th{padding:5px 3px}.foot{margin:8px 0 0;font-size:10px}
+@media(max-width:700px){main{padding:10px 12px 16px}.workspace{padding:12px}.volume-field{grid-template-columns:1fr}.volume-field .chips{margin-top:2px}.inputrow select{max-width:57%}.inputrow input{max-width:160px}}
+@media(max-width:430px){main{padding:8px 9px 12px}.workspace{padding:10px}
+.tabs button,.tools button{font-size:12px;padding:6px 8px}
+.fields{gap:8px}.inputrow input{min-width:48px}.inputrow select{min-width:0}.volume-field .inputrow select{min-width:62px}
+.chips button{min-height:31px;padding:5px 8px;font-size:12px}.out{grid-template-columns:repeat(2,minmax(0,1fr))}.item b{font-size:19px}
+}
+
+/* PWA mobile touch and standalone safe areas */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app-state{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.install-help{border:1px solid var(--line);border-radius:7px;background:white;padding:5px 8px;font-size:12px;color:var(--accent);white-space:nowrap}
+.install-help[hidden]{display:none}
+.install-panel{border:1px solid var(--line);border-radius:9px;background:white;margin:8px 0 0;padding:11px 13px;font-size:13px;color:var(--ink)}
+.install-panel p{margin:4px 0}.install-panel[hidden]{display:none}
+@media(max-width:700px){.chips button{min-height:36px}.tabs button,.tools button,.secondary{min-height:36px}.clear-volume{min-height:36px}.volume-field .chips button{min-height:36px}.fields input,.fields select{min-height:40px}.app-state{gap:4px}}
+/* Group additive volume shortcuts by unit, keeping one shared + sign. */
+.volume-field .volume-chips{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:6px}
+.volume-chips .volume-add-mark{align-self:start;margin-top:5px}
+.volume-unit-rows{display:grid;gap:5px;min-width:0}
+.volume-unit-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+@media(max-width:430px){.volume-unit-row{gap:4px}.volume-unit-row button{padding-left:6px;padding-right:6px}}
+
+/* V1.3.2 — lab-bench mobile ergonomics and result hierarchy */
+:root{--ink:#162d30;--muted:#52696a;--line:#d6e2df;--accent:#176b62;--pale:#e5f4ed;--bg:#f1f5f3;--result:#104f48}
+body{font-size:16px;line-height:1.45}
+main{max-width:960px;padding:14px 16px 20px}
+header{margin-bottom:12px}.brand{font-size:23px;line-height:1.25;color:#15443f}
+.brand small{font-size:11px;letter-spacing:0;color:#627573}
+.tabs{border:0;background:#e3ebe7;padding:4px;border-radius:12px;gap:4px;margin-bottom:10px;max-width:310px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;font-size:14px;padding:7px 12px}
+.tabs button.on{color:white;background:#176b62}
+.tools{margin:0 0 12px;gap:7px}
+.tools button{min-height:40px;font-size:14px;line-height:1.25;font-weight:600;padding:8px 14px;border:1px solid #ceddd7;border-radius:9px;background:white}
+.tools button.on{background:#176b62;border-color:#176b62;color:#fff;font-weight:700}
+.workspace{border-color:#dbe6df;border-radius:15px;padding:16px 18px;box-shadow:0 4px 18px rgba(14,74,63,.045)}
+h1{font-size:21px;line-height:1.25;color:#183b37;margin:0 0 4px}
+.desc{font-size:13px;color:#596b69;margin-bottom:14px;line-height:1.35}
+.fields{gap:12px 16px}
+label{color:#274b46;font-size:14px;font-weight:700;margin-bottom:5px}
+.inputrow{max-width:330px;gap:6px}
+.inputrow input{font-weight:650;font-variant-numeric:tabular-nums}
+input,select{height:42px;border-radius:9px;border-color:#c4d6ce;background:#fff;color:#173b35;font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:2px solid #258d78;outline-offset:2px}
+.chips{gap:6px;margin-top:7px}
+.chips button{min-height:38px;font-size:14px;font-weight:600;padding:6px 11px;border-radius:9px;border:1px solid #c9dad2;background:#f7fbf8;color:#264740}
+.chips button.on{background:#d5eee2;border-color:#4f977d;color:#0f5346;font-weight:750}
+.chips button:active,.secondary:active,.clear-volume:active{background:#cce9dd;transform:translateY(1px)}
+.volume-field{border-top:1px solid #e0e9e5;padding-top:12px;margin-top:1px;align-items:start}
+.volume-field .inputrow{max-width:240px}
+.volume-field .inputrow input{max-width:125px}
+.clear-volume{border:1px solid #c7d8d0;padding:6px 11px;color:#355650;font-weight:600;font-size:13px;background:#f7faf8}
+.volume-add-mark{color:#176b62;font-size:23px;font-weight:750;padding:0 1px}
+.volume-field .volume-chips,.factor-chips{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:start}
+.volume-chips .volume-add-mark,.factor-chips .volume-add-mark{align-self:start;margin-top:10px}
+.volume-unit-rows{gap:6px}
+.volume-unit-row{gap:6px}
+.volume-value,.volume-unit{display:inline}
+.volume-unit{margin-left:4px;font-size:.91em;font-weight:550}
+.factor-values{display:flex;flex-wrap:wrap;gap:6px}
+.result{margin-top:14px;padding:14px;background:var(--result);color:#f0fffa;border-radius:13px}
+.resulthead{margin-bottom:9px}.resulthead strong{font-size:16px;color:white;font-weight:750}
+.resulthead span{font-size:12px;color:#cce7dd}
+.out{gap:7px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.item{border:1px solid #d9eae1;background:#f7fbf8;padding:10px 12px;border-radius:9px;min-width:0;color:#104f48}
+.item-primary{background:#dcf4e6;border-color:#8bd7b6}
+.item span{font-size:12px;line-height:1.25;font-weight:650;color:#456660;margin-bottom:4px}
+.item b{font-size:clamp(23px,3vw,29px);font-variant-numeric:tabular-nums;font-weight:800;line-height:1.15;color:#104f48}
+.item-primary b{color:#075a43}
+.result .note{font-size:12px;line-height:1.45;color:#d7eae3;margin-top:8px}
+.result .quiet{color:#e4f2ed}
+.result .mix{color:#e7f5ef}.result .mix th{color:#c7e7da}
+.result .error{background:#fff0e7;color:#982d15;font-size:14px}
+.actions{margin-top:11px;gap:7px}
+.secondary{min-height:38px;font-size:13px;font-weight:600;padding:8px 12px;border:1px solid #c9dad2;color:#375b52;background:#fff}
+#copy:not(:disabled){border-color:#176b62;color:#176b62;background:#eaf6ef}
+.foot{font-size:11px;line-height:1.4;color:#667b75}
+#pctTips{font-size:12px;line-height:1.4;color:#61736e}
+#pctChips{gap:6px}
+@media(max-width:700px){
+ main{padding:10px 11px 15px}
+ header{margin-bottom:10px}.brand{font-size:23px}
+ .tabs{max-width:none;margin-bottom:9px}.tabs button{min-height:44px;font-size:15px}
+ .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:11px}
+ .tools:empty{display:none}.tools button{min-height:47px;white-space:normal;font-size:14px;padding:6px 8px}
+ .workspace{padding:13px 13px 12px;border-radius:14px}
+ h1{font-size:20px}.desc{font-size:13px;margin-bottom:13px}
+ .fields{gap:12px 10px}
+ #panel[data-mode="powder"] .fields>.field:first-child,#panel[data-mode="factor"] .fields>.field:first-child{grid-column:1/-1}
+ #panel[data-mode="powder"] #mwWrap{grid-column:1/-1}
+ .inputrow{max-width:100%}
+ .inputrow input{max-width:145px;min-width:52px}
+ .inputrow select{max-width:57%;min-width:0}
+ input,select,.fields input,.fields select{min-height:46px;height:46px;padding:7px 8px}
+ .clear-volume,.secondary,.chips button{min-height:44px;font-size:14px}
+ .volume-field .inputrow{max-width:255px}
+ .volume-field .chips button{min-height:46px}
+ .volume-field{grid-template-columns:1fr;gap:9px;padding-top:12px}
+ .volume-field .volume-chips{column-gap:6px}
+ .volume-unit-row{display:grid;grid-template-columns:repeat(var(--items),minmax(0,1fr));gap:6px}
+ .volume-unit-row button{min-width:0;white-space:normal;padding:5px 3px;display:flex;align-items:center;justify-content:center;gap:3px}
+ .volume-value{font-size:15px;font-weight:750;letter-spacing:-.15px}
+ .volume-unit{font-size:12px;margin:0}
+ .factor-values{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .factor-values button{min-width:0;padding:5px 2px}
+ #panel[data-mode="dilute"] .chips:not(.volume-chips){gap:4px}
+ #panel[data-mode="dilute"] .chips:not(.volume-chips) button{padding:5px 7px;flex:0 1 auto}
+ #pctChips button{min-width:58px}
+ .result{padding:12px;margin-top:13px;border-radius:12px}
+ .out{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .item{padding:10px}
+ .item b{font-size:clamp(22px,6.3vw,29px)}
+ .item-total{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:#e3efe9;padding:8px 10px}
+ .item-total span{margin-bottom:0}.item-total b{font-size:20px}
+ .actions{gap:6px}
+ .actions .secondary{flex:1;white-space:nowrap;padding-left:5px;padding-right:5px}
+ .status{flex-basis:100%;font-size:12px}.status:empty{display:none}
+ .install-help{min-height:38px;font-size:12px}
+}
+@media(max-width:430px){
+ .volume-unit-row{gap:5px}
+ .volume-unit-row button{flex-direction:column;gap:0;line-height:1.12;min-height:48px}
+ .volume-unit{font-size:11px}
+ .factor-values button{font-size:13px}
+ .inputrow select{font-size:15px}
+ #panel[data-mode="dilute"] .inputrow{gap:4px}
+ #panel[data-mode="dilute"] .inputrow input{min-width:45px;padding-left:6px;padding-right:4px}
+ #panel[data-mode="dilute"] .inputrow select{max-width:60%;padding-left:5px;padding-right:2px}
+}
+@media(max-width:355px){
+ main{padding-left:8px;padding-right:8px}.workspace{padding-left:10px;padding-right:10px}
+ .factor-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tools button{font-size:13px}
+ .volume-unit-row{gap:4px}
+}
+
+
+/* Compact, orderly mobile workbench. Use consistent control sizes and a clear reading order. */
+.mode-part{display:inline}
+.result-total-summary{display:none}
+.volume-group-unit{display:none}
+@media(max-width:700px){
+ :root{--mobile-line:#dbe4e0;--mobile-surface:#fff;--mobile-accent:#176b62}
+ body{background:#f5f7f6;font-size:16px;line-height:1.4}
+ main{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px 11px 12px;max-width:520px}
+ main>header{display:contents}
+ .brand{grid-row:1;grid-column:1;color:#164842;font-size:22px;letter-spacing:-.7px;white-space:nowrap}
+ .brand small{display:inline;font-size:11px;margin-left:3px;font-weight:500}
+ .app-state{grid-row:1;grid-column:3;flex-wrap:nowrap;gap:0}
+ .app-state>.quiet{display:none}
+ .install-help{min-height:36px;padding:5px 7px;background:transparent;border-color:transparent;font-size:12px;color:#42645e}
+ #tabs{grid-row:1;grid-column:2;display:flex;margin:0;padding:0;background:transparent;gap:0;border:0;border-radius:0}
+ #tabs button.on{display:none}
+ #tabs button:not(.on){min-height:36px;border:1px solid #c9dbd3;background:white;color:#176b62;font-weight:650;font-size:13px;white-space:nowrap;padding:5px 9px;border-radius:8px}
+ #installGuide,#tools,#panel,.foot{grid-column:1/-1}
+ #tools{display:grid;margin:0;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tools:empty{display:none}
+ #tools button{min-height:43px;padding:6px 3px;line-height:1.2;font-size:14px;font-weight:600;border:1px solid #d3dfd9;border-radius:9px;white-space:normal;color:#314943;background:#fff}
+ #tools button.on{background:#176b62;border-color:#176b62;color:#fff}
+ #panel{padding:13px;border-radius:12px;border:1px solid var(--mobile-line);box-shadow:none}
+ #panel:not([data-mode="saved"])>h1,#panel:not([data-mode="saved"])>.desc{display:none}
+ .fields{gap:11px 10px;align-items:start}
+ .field label{font-size:14px;font-weight:650;color:#203e38;margin-bottom:5px;line-height:1.25}
+ .inputrow{width:100%;max-width:none;gap:6px}
+ .inputrow input{min-width:44px;max-width:none;font-weight:600}
+ .fields input,.fields select{height:42px;min-height:42px;border-color:#c8d9d1;padding:5px 9px;font-size:16px;border-radius:8px}
+ .inputrow select{max-width:55%;min-width:0}
+ .chips{gap:5px;margin-top:5px}
+ .chips button,.clear-volume,.actions .secondary{min-height:40px;padding:5px 8px;border-radius:8px;font-size:14px;line-height:1.2;font-weight:600}
+ .chips button{background:#f5f9f7;border:1px solid #d4e1da;color:#244d43}
+ .chips button.on{background:#d9eee4;color:#0f5e48;border-color:#6ba78b}
+ #panel[data-mode="powder"] .fields>.field:first-child{display:grid;grid-template-columns:1fr auto;gap:5px 4px;align-items:center}
+ #panel[data-mode="powder"] .fields>.field:first-child>label{grid-row:1;grid-column:1;margin:0}
+ #panel[data-mode="powder"] #pctTips{grid-row:1;grid-column:2;line-height:1.2;margin:0!important;font-size:12px;text-align:right;color:#567168}
+ #panel[data-mode="powder"] .fields>.field:first-child>.inputrow{grid-row:2;grid-column:1/-1;max-width:none}
+ #panel[data-mode="powder"] .inputrow select{min-width:104px;width:40%}
+ #panel[data-mode="powder"] #pctChips{grid-column:1/-1;grid-row:3;margin:0;gap:5px}
+ #panel[data-mode="powder"] #pctChips button{flex:1;min-width:0;min-height:38px}
+ #pctTips:empty{display:none}
+ .volume-field{display:grid;grid-template-columns:1fr;align-items:start;gap:6px;margin:0;padding-top:10px;border-top:1px solid #e1e9e4}
+ .volume-field>div:first-child{display:block}
+ .volume-field .inputrow{max-width:none}
+ .volume-field .inputrow input{max-width:none}
+ .volume-field .inputrow select{min-width:76px;width:25%;max-width:32%}
+ .clear-volume{background:#fff;color:#45675d;border:1px solid #ccdcd3;min-height:42px;min-width:48px}
+ .volume-field .volume-chips{margin:0;grid-template-columns:14px minmax(0,1fr);gap:4px}
+ .volume-chips .volume-add-mark,.factor-chips .volume-add-mark{font-size:21px;line-height:1;margin-top:10px;color:#176b62;padding:0}
+ .volume-unit-rows{display:grid;gap:5px}
+ .volume-unit-row{display:grid;grid-template-columns:28px repeat(var(--items),minmax(0,1fr));gap:5px;align-items:center}
+ .volume-group-unit{display:block;color:#516d63;font-size:12px;font-weight:650;text-align:left}
+ .volume-unit-row button,.volume-field .chips button{min-height:40px;min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:row;line-height:1.1;padding:5px 2px}
+ .volume-unit-row .volume-value{font-size:15px;font-weight:650}
+ .volume-unit-row .volume-unit{display:none}
+ #panel[data-mode="factor"] .fields>.field:first-child{display:block}
+ #panel[data-mode="factor"] .inputrow input{max-width:none}
+ .factor-chips{grid-template-columns:14px minmax(0,1fr);gap:4px}
+ .factor-values{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .factor-values button{font-size:13px;padding:4px 1px;min-height:40px}
+ #panel[data-mode="dilute"] .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel[data-mode="dilute"] .field .inputrow input{min-width:42px;padding:4px}
+ #panel[data-mode="dilute"] .field .inputrow select{max-width:59%;min-width:0;padding:4px 2px;font-size:14px}
+ #panel[data-mode="dilute"] .field:first-child .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panel[data-mode="dilute"] .chips:not(.volume-chips) button{min-height:35px;padding:4px 1px;font-size:13px}
+ #panel[data-mode="dilute"] #pctChips button{flex:1;min-width:0}
+ #panel[data-mode="dilute"] #pctTips{font-size:12px;line-height:1.2}
+ #panel[data-mode="ratio"] .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panel[data-mode="ratio"] .field label{white-space:nowrap;font-size:13px}
+ #panel[data-mode="ratio"] .fields>.field:not(.volume-field) input{max-width:100%}
+ #panel[data-mode="ratio"] .volume-field{grid-column:1/-1}
+ .result{margin-top:11px;padding:10px;background:#104f48;color:#effff9;border-radius:10px}
+ .resulthead{margin:0 0 7px;gap:6px}
+ .resulthead strong{font-size:16px;font-weight:700;color:#fff}
+ .resulthead span{font-size:12px;color:#cce8de;line-height:1.2}
+ .resulthead.has-total .live-indicator{display:none}
+ .resulthead.has-total .result-total-summary{display:inline;color:#e0f8ed;font-weight:600}
+ .out{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item{padding:8px 9px;border-radius:7px;background:#f7fbf8;min-width:0}
+ .item-primary{background:#def2e7}
+ .item span{font-size:13px;line-height:1.25;font-weight:600;margin:0 0 3px}
+ .item b{font-size:clamp(22px,6.4vw,28px);font-weight:750;line-height:1.12}
+ .out>.item-total{display:none}
+ #panel[data-mode="ratio"] .out{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panel[data-mode="ratio"] .item b{font-size:clamp(17px,5vw,22px)}
+ #panel[data-mode="ratio"] .item{padding:7px}
+ .result .note{font-size:12px;line-height:1.3;margin:6px 0 0}
+ .actions{gap:6px;margin-top:8px}
+ .actions .secondary{min-height:40px;padding:5px;font-size:13px}
+ .actions .secondary#copy{background:#e9f4ef;border-color:#80ad9c;color:#176b62}
+ .actions .status{font-size:12px}
+ .foot{margin:0;font-size:11px;line-height:1.4;color:#70817b}
+}
+@media(max-width:360px){
+ main{padding:8px 8px 10px;gap:6px}
+ .brand{font-size:20px}
+ .brand small{font-size:10px}
+ .install-help{font-size:11px;padding:4px}
+ #tabs button:not(.on){font-size:12px;padding:5px 7px}
+ #tools button{font-size:13px}
+ #panel{padding:10px}
+ .volume-field .volume-chips{grid-template-columns:12px minmax(0,1fr);gap:2px}
+ .volume-unit-row{grid-template-columns:23px repeat(var(--items),minmax(0,1fr));gap:4px}
+ .volume-unit-row .volume-value{font-size:14px}
+ .volume-group-unit{font-size:11px}
+}
+@media(max-width:700px) and (max-height:620px){
+ main{gap:6px;padding-top:6px}
+ #tools button{min-height:40px}
+ #panel{padding:10px}
+ .fields{gap:8px 8px}
+ .volume-field{padding-top:7px;gap:5px}
+ .field label{margin-bottom:3px}
+ .result{margin-top:8px;padding:8px}
+ .actions{margin-top:6px}
+}
+
+#compactModes{display:none}
+@media(max-width:700px){
+ .volume-chips .volume-add-mark{align-self:center;margin-top:0}
+ .volume-field .volume-chips{grid-template-columns:15px minmax(0,1fr);gap:5px}
+}
+@media(max-width:700px) and (max-height:620px){
+ #tools{display:none}
+ #compactModes:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center}
+ #compactModes label{font-size:13px;margin:0;font-weight:650}
+ #compactModes select{height:40px;min-height:40px;font-size:14px;color:#176b62;font-weight:650;background:#fff;border-color:#c8d9d1}
+ .fields input,.fields select,.clear-volume{min-height:40px;height:40px}
+ .volume-field .chips button,.chips button{min-height:38px}
+ #panel[data-mode="powder"] #pctChips button{min-height:36px}
+ .result .note{font-size:11px;line-height:1.2}
+ .resulthead{margin-bottom:5px}
+ .item{padding:7px 8px}
+ .actions .secondary{min-height:38px}
+}
+
+
+#panel:is([data-mode="dose"],[data-mode="doseHuman"]) .out:has(.item:only-child){grid-template-columns:1fr}
+#panel:is([data-mode="dose"],[data-mode="doseHuman"]) .result .quiet{margin:0;line-height:1.4}
+@media(max-width:700px){
+ #tools{display:none!important}
+ #compactModes:not([hidden]){display:grid;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center}
+ #compactModes label{font-size:14px;margin:0;font-weight:650;color:#244a41}
+ #compactModes select{width:100%;height:44px;font-size:15px;color:#176b62;font-weight:650;background:#fff;border:1px solid #c8d9d1;border-radius:9px;padding:6px 10px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.field{grid-column:1/-1;display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);gap:6px;align-items:center}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.field label{margin:0;font-size:13px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.field .inputrow select{min-width:76px;width:45%;max-width:52%;font-size:14px;padding:4px 5px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.field input{min-width:44px;padding:4px 7px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .result .note{font-size:12px;line-height:1.35}
+}
+
+
+ /* V1.3.2 — crisp neutral surfaces, restrained teal and slate accents. */
+ :root{--ink:#21343a;--muted:#607379;--line:#dce5e6;--bg:#f2f6f7;--accent:#11645e;--pale:#eaf4f2}
+ body{background:var(--bg)}
+ .workspace,#panel{border-color:#dae5e6}
+ .brand{color:#174c49}
+ .field label,label{color:#294149}
+ input,select,.fields input,.fields select{border-color:#cbd9dc;color:#233a44}
+ .chips button{background:#f7f9fa;border-color:#d9e3e6;color:#3e5864}
+ #pctChips button,.chips button[data-stockx],.factor-values button{background:#f1f5f8;color:#3b596d;border-color:#d6e1e8}
+ #pctChips button.on,.chips button[data-stockx].on{background:#d9ece9;color:#13594f;border-color:#80b6af}
+ .volume-unit-row[aria-label="µL"] button{background:#e7f3f1;color:#24665e;border-color:#c4ded8}
+ .volume-unit-row[aria-label="µL"] .volume-group-unit{color:#24665e}
+ .volume-unit-row[aria-label="mL"] button{background:#f0f3f6;color:#415a70;border-color:#d9e1e8}
+ .volume-unit-row[aria-label="mL"] .volume-group-unit{color:#415a70}
+ .chips button:active,.volume-unit-row[aria-label="µL"] button:active{background:#cbe8e1}
+ .volume-unit-row[aria-label="mL"] button:active{background:#d9e4ec}
+ #clearVolume,#clearFactor{background:#fff;color:#596c72;border-color:#d5dfe0}
+ .actions #reset{background:#11645e;color:white;border-color:#11645e}
+ .actions #copy:not(:disabled),.actions #save:not(:disabled){background:#fff;color:#344b50;border-color:#d6dfe0}
+ .actions #reset:active{background:#0b514b}
+ .actions #copy:not(:disabled):active,.actions #save:not(:disabled):active{background:#eaf0f1}
+ .result{background:#eaf3f1;color:#1f443f;box-shadow:inset 0 0 0 1px #cddfda}
+ .resulthead strong{color:#184f49}
+ .resulthead span,.resulthead.has-total .result-total-summary{color:#526e69}
+ .result .item{background:#fff;color:#294653;border-color:#d3e2df}
+ .result .item:not(.item-primary) span{color:#53686f}
+ .result .item:not(.item-primary) strong,.result .item:not(.item-primary) b{color:#294653}
+ .result .item-primary{background:#12645c;color:#fff;border-color:#12645c}
+ .result .item-primary span{color:#d8f1eb}
+ .result .item-primary b{color:#fff}
+ .result .note,.result .quiet{color:#46635e}
+ .result .mix,.result .mix th{color:#31524e}
+ .volume-field{border-top-color:#e1e8ea}
+ #frequency{max-width:330px}
+ @media(max-width:700px){#frequency{max-width:none;width:100%}#panel:is([data-mode="dose"],[data-mode="doseHuman"]) .item b{font-size:clamp(19px,5.3vw,25px)}}
+ @media(hover:hover){
+   .volume-unit-row button:hover,.factor-values button:hover,#pctChips button:hover,.chips button[data-stockx]:hover{filter:brightness(.97)}
+   .actions #copy:not(:disabled):hover,.actions #save:not(:disabled):hover{background:#f1f5f5}
+   .actions #reset:hover{background:#0e5c54}
+ }
+ .mode-picker{position:relative;min-width:0}
+ #compactModeTrigger{position:relative;display:flex;align-items:center;width:100%;min-height:44px;height:44px;padding:6px 36px 6px 10px;text-align:left;border:1px solid #c8d9d1;border-radius:9px;background:#fff;color:#176b62;font-size:15px;font-weight:650;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+ #compactModeValue{overflow:hidden;text-overflow:ellipsis}
+ #compactModeTrigger::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #42675e;border-bottom:2px solid #42675e;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+ #compactModeTrigger[aria-expanded="true"]{border-color:#176b62;box-shadow:0 0 0 2px #176b6217}
+ #compactModeTrigger[aria-expanded="true"]::after{transform:translateY(-25%) rotate(225deg)}
+ #compactModeMenu{position:absolute;z-index:50;top:calc(100% + 5px);left:0;right:0;display:grid;gap:2px;padding:5px;background:white;border:1px solid #cadbd2;border-radius:10px;box-shadow:0 7px 22px #163b3033}
+ #compactModeMenu[hidden]{display:none}
+ #compactModeMenu button{width:100%;min-height:43px;padding:8px 27px 8px 10px;border:0;border-radius:7px;position:relative;background:white;color:#25473f;text-align:left;font-size:14px;font-weight:550}
+ #compactModeMenu button[aria-current="true"]{background:#dcefe6;color:#145d4b;font-weight:700}
+ #compactModeMenu button[aria-current="true"]::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+ #compactModeMenu button:focus-visible,#compactModeTrigger:focus-visible{outline:2px solid #176b62;outline-offset:1px}
+ 
+
+ /* Dose basis is selectable; weight units are direct buttons. */
+ #doseBasis{width:100%;max-width:154px;font-weight:650;color:#294149;background:#f0f5f6}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) #doseU{min-width:100px;width:auto;max-width:60%;font-size:13px}
+ #weightU[hidden]{display:none!important}
+ .weight-unit-picker{display:flex;flex:0 0 auto;gap:3px;align-items:stretch}
+ .weight-unit-picker button{border:1px solid #d1dfe0;border-radius:8px;background:#fff;color:#3f5960;min-width:39px;padding:4px 7px;font-weight:650}
+ .weight-unit-picker button[aria-pressed="true"]{background:#12645c;border-color:#12645c;color:#fff}
+ @media(max-width:700px){
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.dose-entry{grid-template-columns:minmax(96px,38%) minmax(0,1fr)}
+ #doseBasis{min-width:0;max-width:none;padding:4px 5px;font-size:13px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .fields>.dose-entry .inputrow select#doseU{min-width:0;max-width:61%;width:auto;flex:0 0 auto;font-size:12px}
+ #panel:is([data-mode="dose"],[data-mode="doseHuman"]) .weight-entry .inputrow input{min-width:40px}
+ }
+
+.parts-picker{display:flex;flex:0 0 auto;gap:3px;align-items:stretch}
+.parts-picker button{background:#fff;border:1px solid #d1dfe0;border-radius:8px;color:#3f5960;min-width:30px;padding:4px 5px;font-weight:650}
+.parts-picker button[aria-pressed="true"]{background:#12645c;border-color:#12645c;color:white}
+@media(max-width:700px){#panel:is([data-mode="dose"],[data-mode="doseHuman"]) #doseParts{min-width:34px;padding:4px} .parts-picker button{min-width:25px;padding:4px 3px}}
+</style></head><body><main>
+<header><div class="brand">LabCalc <small>1.3.2</small></div><div class="app-state"><span id="offlineState" class="quiet">本地计算</span><button type="button" class="install-help" id="installApp">安装 App</button></div></header><div id="installGuide" class="install-panel" hidden><p>iPhone / iPad：使用 Safari，点“分享” → “添加到主屏幕”。</p><p>Android：在 Chrome 菜单选择“安装应用”或“添加到主屏幕”。</p><p>首次打开后等待离线准备完成；常用配方仅保存在当前设备。<span id="installOfflineState"></span></p></div>
+<nav class="tabs" id="tabs" aria-label="实验分类"></nav><nav class="tools" id="tools" aria-label="计算类型"></nav><div id="compactModes" hidden><label id="compactModeLabel" for="compactModeTrigger">计算模式</label><div class="mode-picker"><button type="button" id="compactModeTrigger" aria-labelledby="compactModeLabel compactModeValue" aria-expanded="false" aria-controls="compactModeMenu"><span id="compactModeValue"></span></button><div id="compactModeMenu" role="group" aria-label="选择计算模式" hidden></div></div></div><section class="workspace" id="panel"></section>
+<p class="foot">配方与浓度请按实际试剂说明书核对。计算仅在本设备完成。</p>
+</main>
+<script>
+// BEGIN ENGINE
+const volumes={'µL':1,'mL':1000,'L':1000000};
+const concentrations={'mg/mL':['mass',1],'µg/mL':['mass',.001],'ng/µL':['mass',.001],'µg/µL':['mass',1],'g/L':['mass',1],'mg/L':['mass',.001],'M':['molar',1000],'mM':['molar',1],'µM':['molar',.001],'×':['factor',1],'% v/v':['vv',1],'% w/v':['mass',10]};
+const fmt=x=>x===0?'0':Math.abs(x)<.0001?x.toExponential(3):new Intl.NumberFormat('zh-CN',{maximumSignificantDigits:7}).format(x);
+function volText(u){if(!Number.isFinite(u)||u<0)throw Error('体积无效');if(u===0)return '0 µL';return u>=1e6?fmt(u/1e6)+' L':u>=1000?fmt(u/1000)+' mL':fmt(u)+' µL'}
+function massText(g){return g===0?'0 mg':g>=1?fmt(g)+' g':g>=.001?fmt(g*1000)+' mg':g>=.000001?fmt(g*1e6)+' µg':fmt(g*1e9)+' ng'}
+function n(x,label='数值',min=0){if(x===''||x===null||x===undefined||!Number.isFinite(Number(x))||Number(x)<min)throw Error('请填写有效的'+label);return Number(x)}
+function pos(x,label){let v=n(x,label);if(v<=0)throw Error(label+'须大于 0');return v}
+function count(x){let v=pos(x,'样本数');if(!Number.isSafeInteger(v))throw Error('样本数须为正整数');return v}
+function volume(v,u){if(!(u in volumes))throw Error('体积单位无效');let x=pos(v,'总体积')*volumes[u];if(!Number.isFinite(x))throw Error('体积过大');return x}
+function dilute(c1,u1,c2,u2,total){let a=concentrations[u1],b=concentrations[u2];if(!a||!b||a[0]!==b[0])throw Error('原液与目标浓度单位须属于同一类型');let x1=pos(c1,'原液浓度')*a[1],x2=pos(c2,'目标浓度')*b[1];if((a[0]==='vv')&&(x1>100||x2>100))throw Error('体积百分比不能超过 100%');if(x2>x1)throw Error('目标浓度高于原液，不可通过稀释实现');return total*(x2/x1)}
+function factor(N,total){let f=pos(N,'稀释倍数');if(f<1)throw Error('稀释倍数不能小于 1');return total/f}
+function powder(c,u,total,mw){let x=pos(c,'目标浓度');let L=total/1e6;let g;if(u==='% w/v')g=x*10*L;else if(concentrations[u]?.[0]==='mass')g=x*concentrations[u][1]*L;else if(concentrations[u]?.[0]==='molar')g=x*concentrations[u][1]/1000*L*pos(mw,'分子量');else throw Error('请选择质量浓度或摩尔浓度');if(!Number.isFinite(g))throw Error('质量过大');return g}
+function batch(number,each,extra){let x=count(number)*each;return {base:x,total:x*(1+n(extra,'预留比例')/100)}}
+function loading(sample,stock,target){let a=pos(stock,'储备液倍数'),b=pos(target,'目标倍数');if(a<=b)throw Error('储备液倍数必须大于目标倍数');return sample*b/(a-b)}
+function qpcr(total,number,extra,template,rows){let k=count(number),r=1+n(extra,'预留比例')/100,t=n(template,'每孔模板量');let items=rows.map(x=>({name:x.name.trim()||'试剂',v:n(x.v,'每孔试剂量')}));let sum=items.reduce((s,x)=>s+x.v,0)+t;if(sum>total+1e-9)throw Error('各组分与模板用量合计超过每孔总体积');let water=Math.max(0,total-sum);items.push({name:'补足用液（如无核酸酶水）',v:water});return {items:items.map(x=>({...x,batch:x.v*k*r})),template:t,master:total-t,masterBatch:(total-t)*k*r,templateTotal:t*k,k,equivalent:k*r}}
+function ratio(a,b,c,total){let x=[n(a),n(b),n(c)],s=x.reduce((a,b)=>a+b,0);if(!s)throw Error('至少一项份数须大于 0');return x.map(v=>total*v/s)}
+function addVolume(current,currentUnit,amount,amountUnit,active){
+ if(!Object.hasOwn(volumes,amountUnit)||!Object.hasOwn(volumes,currentUnit))throw Error('体积单位无效');
+ const base=active&&current!==''?n(current,'当前体积')*volumes[currentUnit]:0;
+ const sum=base+pos(amount,'增加体积')*volumes[amountUnit];if(!Number.isFinite(sum))throw Error('体积过大');
+ const unit=sum>=1e6?'L':sum>=1000?'mL':'µL';
+ return {value:Number((sum/volumes[unit]).toPrecision(15)),unit};
+}
+function addFactor(current,amount,active){
+ const base=active&&current!==''?n(current,'当前倍数'):0;
+ const sum=base+pos(amount,'增加倍数');
+ if(!Number.isFinite(sum))throw Error('倍数过大');
+ return Number(sum.toPrecision(15));
+}
+function doseAmount(dose,doseUnit,weight,weightUnit,stock,stockUnit){
+ const du={'mg/kg':1,'µg/kg':.001},wu={'g':.001,'kg':1},su={'mg/mL':1,'µg/mL':.001,'g/L':1};
+ if(!Object.hasOwn(du,doseUnit)||!Object.hasOwn(wu,weightUnit))throw Error('剂量或体重单位无效');
+ const mg=pos(dose,'剂量')*du[doseUnit]*pos(weight,'体重')*wu[weightUnit];
+ if(!Number.isFinite(mg)||mg<=0)throw Error('计算超出有效范围');
+ let ul=null;
+ if(stock!==''&&stock!==null&&stock!==undefined){
+   if(!Object.hasOwn(su,stockUnit))throw Error('药液浓度单位无效');
+   ul=mg/(pos(stock,'药液浓度')*su[stockUnit])*1000;
+   if(!Number.isFinite(ul)||ul<=0)throw Error('计算体积超出有效范围');
+ }
+ return {mg,ul};
+}
+const doseFrequencies={
+ qd:{label:'每日 1 次',times:1,days:1},
+ bid:{label:'每日 2 次',times:2,days:1},
+ tid:{label:'每日 3 次',times:3,days:1},
+ qod:{label:'隔日 1 次',times:1,days:2},
+ qw:{label:'每周 1 次',times:1,days:7},
+ q12h:{label:'每 12 小时 1 次',times:2,days:1},
+ q6h:{label:'每 6 小时 1 次',times:4,days:1},
+ q8h:{label:'每 8 小时 1 次',times:3,days:1},
+ q4h:{label:'每 4 小时 1 次',times:6,days:1},
+ q3h:{label:'每 3 小时 1 次',times:8,days:1}
+};
+function dailyParts(a,parts){
+ if(parts==='')return null;
+ const k=count(parts),mg=a.mg/k,ul=a.ul===null?null:a.ul/k;
+ if(!Number.isFinite(mg)||mg<=0||(ul!==null&&(!Number.isFinite(ul)||ul<=0)))throw Error('计算超出有效范围');
+ return {mg,ul,k};
+}
+function migrateDailyRecipe(p){
+ if(Object.hasOwn(p,'doseParts'))return {params:p,review:false};
+ const f=doseFrequencies[p.frequency];
+ if(p.doseBasis==='daily'&&(!p.frequency||f?.days===1))return {params:{...p,doseParts:f?String(f.times):''},review:false};
+ return {params:{...p,dose:'',doseParts:''},review:true};
+}
+// END ENGINE
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catalogs={general:['通用',[['powder','粉末 + 液体'],['factor','抗体/染料 + 稀释液'],['dilute','浓缩液 + 液体'],['ratio','比例混合'],['doseHuman','剂量 × 体重（人）'],['dose','剂量 × 体重（鼠）']]],wb:['WB',[['factor','一抗 / 二抗'],['powder','封闭液'],['buffer','缓冲液稀释'],['loading','上样缓冲液'],['samples','膜数配液']]],if:['IF',[['factor','一抗 / 二抗'],['samples','切片 / 孔数配液'],['powder','封闭液（粉末）'],['dilute','液体配制 / DAPI']]],dna:['DNA 电泳',[['gel','琼脂糖凝胶'],['buffer','电泳缓冲液'],['loading','Loading Buffer'],['dilute','DNA 稀释']]],qpcr:['qPCR',[['qpcr','反应体系'],['dilute','引物 / DNA 稀释'],['factor','倍数稀释']]],saved:['常用配方',[]]};
+const enabledCategories=new Set(['general','saved']);
+const psets={general:[[100,'µL'],[200,'µL'],[500,'µL'],[1,'mL'],[5,'mL'],[12.5,'mL'],[50,'mL'],[500,'mL']],wb:[[1,'mL'],[5,'mL'],[12.5,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],if:[[100,'µL'],[200,'µL'],[500,'µL'],[600,'µL'],[1,'mL'],[5,'mL'],[10,'mL']],dna:[[5,'mL'],[10,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],qpcr:[[10,'µL'],[20,'µL'],[25,'µL'],[50,'µL'],[100,'µL'],[200,'µL']]};
+let cat='general',tool='powder',lastText='',valid=false;const drafts={},KEY='labcalc_saved_v11';let qrows=[],volumeActive=false,factorActive=false;
+const concOptions=['mg/mL','µg/mL','ng/µL','µg/µL','g/L','mg/L','M','mM','µM','×','% v/v','% w/v'];const powderOptions=['% w/v','mg/mL','µg/mL','ng/µL','g/L','mg/L','M','mM','µM'];
+function sels(id,opts,chosen){return '<select id="'+id+'">'+opts.map(u=>'<option value="'+esc(u)+'" '+(u===chosen?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>'}
+function input(id,value,type='number'){return '<input id="'+id+'" type="'+type+'" '+(type==='number'?'inputmode="decimal" min="0" step="any"':'')+' value="'+esc(value)+'">'}
+function chipHtml(id,vals,unitId){
+ let isVolume=id==='v',isFactor=id==='n';
+ const rows=vals.map(v=>Array.isArray(v)?v:[v,'']);
+ const button=a=>'<button type="button" data-id="'+id+'" data-val="'+a[0]+'" '+(unitId?'data-unitid="'+unitId+'" data-unit="'+esc(a[1])+'"':'')+((isVolume||isFactor)?' aria-label="添加 '+a[0]+(isVolume?' '+esc(a[1]):' 倍')+'"':'')+'>'+(isVolume?'<span class="volume-value">'+a[0]+'</span><span class="volume-unit">'+esc(a[1])+'</span>':a[0]+' '+esc(a[1]))+'</button>';
+ if(!isVolume)return isFactor?'<div class="chips factor-chips" data-for="n" role="group" aria-label="累加稀释倍数"><span class="volume-add-mark" aria-hidden="true">+</span><div class="factor-values">'+rows.map(button).join('')+'</div></div>':'<div class="chips" data-for="'+id+'">'+rows.map(button).join('')+'</div>';
+ const unitGroups=[...new Set(rows.map(a=>a[1]))];
+ return '<div class="chips volume-chips" data-for="v" role="group" aria-label="累加体积"><span class="volume-add-mark" aria-hidden="true">+</span><div class="volume-unit-rows">'+unitGroups.map(u=>'<div class="volume-unit-row" role="group" aria-label="'+esc(u)+'" style="--items:'+rows.filter(a=>a[1]===u).length+'"><span class="volume-group-unit" aria-hidden="true">'+esc(u)+'</span>'+rows.filter(a=>a[1]===u).map(button).join('')+'</div>').join('')+'</div></div>';
+}
+function f(label,id,value,opts=null,chosen=null,chips=null,wide=false){return '<div class="field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><div class="inputrow">'+input(id,value)+(opts?sels(id+'U',opts,chosen):'')+'</div>'+(chips?chipHtml(id,chips,opts?id+'U':null):'')+(cat==='general'&&tool==='dilute'&&id==='c1'?'<div class="chips">'+[2,5,10,20,50,100].map(v=>'<button type="button" data-stockx="'+v+'">'+v+'×</button>').join('')+'</div>':'')+((tool==='powder'&&id==='c'||tool==='dilute'&&id==='c2')?'<div id="pctTips" class="quiet" style="margin-top:6px"></div><div id="pctChips" class="chips">'+[3,5,10].map(x=>'<button type="button" data-pct="'+x+'">'+x+'%</button>').join('')+'</div>':'')+'</div>'}
+function vf(label='最终总体积',def=null,unit=null,choices=null){let d=cat==='if'?[500,'µL']:cat==='qpcr'?[20,'µL']:cat==='wb'?[25,'mL']:[50,'mL'];return '<div class="field wide volume-field"><div><label for="v">'+label+'</label><div class="inputrow">'+input('v',def??d[0])+sels('vU',Object.keys(volumes),unit??d[1])+'<button type="button" class="clear-volume" id="clearVolume" title="清零并重新累计">清零</button></div></div>'+chipHtml('v',choices??psets[cat],'vU')+'</div>'}
+function factorField(){return '<div class="field"><label for="n">稀释倍数（1:N）</label><div class="inputrow">'+input('n',cat==='if'?200:1000)+'<button type="button" class="clear-volume" id="clearFactor" title="清零并重新累计">清零</button></div>'+chipHtml('n',[10,50,100,500,1000,5000],null)+'</div>'}
+function get(id){return $('#'+id)?.value}
+function current(){let r={};$('#panel')?.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type!=='file')r[e.id]=e.value});if(tool==='qpcr')r.rows=readRows();return r}
+function stash(){if(cat!=='saved'&&$('#panel').querySelector('input'))drafts[cat+':'+tool]={...current(),volumeActive,factorActive}}
+function restore(p){if(!p)return;if(['dose','doseHuman'].includes(tool)){const migrated=migrateDailyRecipe(p);p=migrated.params;if(migrated.review)$('#status').textContent='旧配方不是明确的每日剂量，请重新确认并输入每日剂量。';}Object.entries(p).forEach(([id,value])=>{let el=$('#'+id);if(el&&typeof value!=='object')el.value=value});if(tool==='qpcr'&&Array.isArray(p.rows)){qrows=p.rows.map(x=>({...x}));renderRows()}}
+function selectTab(c,t,params){if(!enabledCategories.has(c))return;stash();cat=c;tool=t||catalogs[c][1][0]?.[0]||'saved';render(params)}
+function render(params){$('#panel').dataset.mode=tool;const draft=drafts[cat+':'+tool];volumeActive=params?true:!!draft?.volumeActive;factorActive=params?true:!!draft?.factorActive;$('#tabs').innerHTML=Object.entries(catalogs).filter(([id])=>enabledCategories.has(id)).map(([id,[name]])=>'<button data-cat="'+id+'" class="'+(id===cat?'on':'')+'">'+name+'</button>').join('');
+$('#tools').innerHTML=catalogs[cat][1].map(([id,label])=>'<button class="'+(id===tool?'on':'')+'" data-tool="'+id+'" aria-label="'+esc(label)+'">'+label.split(' + ').map((part,i)=>'<span class="mode-part">'+(i?' + ':'')+esc(part)+'</span>').join('')+'</button>').join('');
+$('#compactModes').hidden=cat==='saved';closeModeMenu();$('#compactModeValue').textContent=catalogs[cat][1].find(([id])=>id===tool)?.[1]||'';$('#compactModeMenu').innerHTML=catalogs[cat][1].map(([id,label])=>'<button type="button" data-mode-option="'+id+'" '+(id===tool?'aria-current="true"':'')+'>'+esc(label)+'</button>').join('');if(cat==='saved'){renderSaved();return}let title=catalogs[cat][1].find(x=>x[0]===tool)[1],d='',fields='';
+switch(tool){
+case 'powder':d='根据目标浓度计算称量质量，溶解后定容。';fields=f('目标浓度','c',cat==='wb'?5:cat==='if'?3:1,powderOptions,'% w/v')+'<div class="field" id="mwWrap">'+f('分子量（g/mol）','mw','')+'</div>'+vf();break;
+case 'gel':d='输入琼脂糖质量体积百分比及目标凝胶总体积。';fields=f('琼脂糖浓度（% w/v）','c',1,null,null,[.5,.8,1,1.5,2,2.5,3])+vf('凝胶总体积',50,'mL',psets.dna);break;
+case 'dilute':d='C₁V₁ = C₂V₂；浓度可使用同类型的不同单位。';fields=f('原液浓度','c1',20,concOptions,cat==='qpcr'?'µM':'mg/mL')+f('目标浓度','c2',1,concOptions,cat==='qpcr'?'µM':'mg/mL')+vf();break;
+case 'buffer':d='按储备液到工作液的倍数计算；不预设具体配方。';fields=f('储备液（×）','c1',10,null,null,[2,5,10,20,50,100])+f('工作液（×）','c2',1,null,null,[.5,1,2])+vf('最终总体积',500,'mL',psets[cat]);break;
+case 'factor':d='1:N 指原液占最终体积的 1/N。';fields=factorField()+vf();break;
+case 'doseHuman':case 'dose':d='根据已确定的剂量、体重及给药频次换算。';fields='<div class="field dose-entry"><label for="dose">每日剂量</label><div class="inputrow">'+input('dose','').replace('id="dose"','id="dose" aria-label="每日剂量数值"')+sels('doseU',['mg/kg','µg/kg'],'mg/kg')+'</div></div><div class="field weight-entry"><label for="weight">实际体重</label><div class="inputrow">'+input('weight','')+'<select id="weightU" hidden aria-label="体重单位"><option value="g">g</option><option value="kg" '+(tool==='doseHuman'?'selected':'')+'>kg</option></select><div class="weight-unit-picker" role="group" aria-label="体重单位"><button type="button" data-weight-unit="g" aria-pressed="true">g</button><button type="button" data-weight-unit="kg" aria-pressed="false">kg</button></div></div></div>'+'<div class="field wide"><label for="doseParts">分几次</label><div class="inputrow">'+input('doseParts','').replace('step="any"','step="1"').replace('inputmode="decimal"','inputmode="numeric"').replace('min="0"','min="1" placeholder="次数"')+'<div class="parts-picker" role="group" aria-label="分次快捷键">'+[1,2,3,4].map(k=>'<button type="button" data-parts="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div></div></div>'+f('药液浓度（选填）','stock','',['mg/mL','µg/mL','g/L'],'mg/mL',null,true);break;
+case 'ratio':d='按体积份数混合；仅适用于可按体积直接混合的液体。';fields=f('组分 A（份）','a',1)+f('组分 B（份）','b',1)+f('组分 C（份）','c',0)+vf();break;
+case 'samples':d='根据样本数量、每份用量及预留比例计算。';fields=f('样本数','count',12,null,null,[4,6,8,12,24,48,96])+f('预留（%）','extra',10,null,null,[0,5,10,15,20])+vf('每份用量',cat==='if'?200:12.5,cat==='if'?'µL':'mL',psets[cat]);break;
+case 'loading':d='已知样本体积，计算达到目标倍数需要加入的 Loading Buffer。';fields=f('Loading Buffer 储备液（×）','c1',6,null,null,[2,4,5,6,10])+f('目标倍数（×）','c2',1,null,null,[1,2])+vf('已有样本体积',10,'µL',[[5,'µL'],[10,'µL'],[15,'µL'],[20,'µL'],[25,'µL'],[50,'µL']]);break;
+case 'qpcr':d='编辑每孔试剂体积；补足液自动计算。模板单独加，不计入 Master Mix。';fields=vf('每孔总体积',20,'µL',[[10,'µL'],[20,'µL'],[25,'µL'],[50,'µL']])+f('实际孔数','count',12,null,null,[4,8,12,24,48,96])+f('Master Mix 预留（%）','extra',10,null,null,[0,5,10,15,20])+f('每孔模板量（µL）','template',2,null,null,[0,1,2,5],true)+'<div class="qpcrTable"><div class="qrow qtablehead"><span>试剂（可修改）</span><span>每孔 µL</span><span></span></div><div id="qrows"></div><button class="secondary" id="addrow" type="button">＋ 添加试剂</button></div>';qrows=[{name:'Master Mix（示例）',v:10},{name:'Forward primer',v:.4},{name:'Reverse primer',v:.4}];break;
+}
+$('#panel').innerHTML='<h1>'+title+'</h1><p class="desc">'+d+'</p><div class="fields">'+fields+'</div><div id="result" class="result" aria-live="polite"></div><div class="actions"><button class="secondary" id="copy">复制结果</button><button class="secondary" id="save">收藏配方</button><button class="secondary" id="reset">重置</button><span id="status" class="status"></span></div>';
+if(tool==='qpcr')renderRows();restore(params||draft);refresh()}
+function readRows(){return [...document.querySelectorAll('#qrows .qrow')].map(r=>({name:r.querySelector('input[type=text]').value,v:r.querySelector('input[type=number]').value}))}
+function renderRows(){$('#qrows').innerHTML=qrows.map((r,i)=>'<div class="qrow"><input aria-label="试剂名称" type="text" value="'+esc(r.name)+'"><input aria-label="每孔试剂体积" type="number" inputmode="decimal" min="0" step="any" value="'+esc(r.v)+'"><button type="button" data-remove="'+i+'" aria-label="删除该试剂">×</button></div>').join('')}
+function volumeResults(x,total,name='原液',sol='稀释液'){let remain=Math.max(0,total-x);return [[name,volText(x)],[sol,volText(remain)],['最终总体积',volText(total)]]}
+function percentUnit(){if(tool==='powder')return '% w/v';if(tool==='dilute'){let a=get('c1U'),b=get('c2U');if(b==='% v/v'||b==='% w/v')return b;if(a==='% v/v')return '% v/v';if(concentrations[a]?.[0]==='mass')return '% w/v'}return null}
+function refresh(){if(cat==='saved')return;let out=[],note='',table='';valid=false;lastText='';const r=$('#result');let mw=$('#mwWrap');if(mw)mw.hidden=!(concentrations[get('cU')]?.[0]==='molar');
+const pctBox=$('#pctChips'),pctTip=$('#pctTips');if(pctBox){const pu=percentUnit();pctBox.hidden=!pu;pctBox.style.display=pu?'flex':'none';const actual=tool==='powder'?get('cU'):get('c2U');pctTip.textContent=actual==='% w/v'?'w/v：g / 100 mL':actual==='% v/v'?'v/v：mL / 100 mL':pu?'快捷浓度（'+pu+'）':'';pctBox.querySelectorAll('[data-pct]').forEach(b=>{b.textContent=b.dataset.pct+'%';b.classList.toggle('on',actual===pu&&Number(get(tool==='powder'?'c':'c2'))===Number(b.dataset.pct))})}
+document.querySelectorAll('[data-stockx]').forEach(b=>b.classList.toggle('on',get('c1U')==='×'&&get('c2U')==='×'&&Number(get('c1'))===Number(b.dataset.stockx)&&Number(get('c2'))===1));
+document.querySelectorAll('.chips button[data-id]').forEach(b=>b.classList.toggle('on',(b.dataset.id==='v'||b.dataset.id==='n')?false:b.dataset.unitid?get(b.dataset.id)!==''&&Number(get(b.dataset.id))*volumes[get(b.dataset.unitid)]===Number(b.dataset.val)*volumes[b.dataset.unit]:get(b.dataset.id)!==''&&Number(get(b.dataset.id))===Number(b.dataset.val)));
+if(['dose','doseHuman'].includes(tool)){
+ $('#doseU').querySelectorAll('option').forEach(o=>{o.textContent=o.value+'/日'});
+ document.querySelectorAll('[data-parts]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.parts===get('doseParts'))));
+ document.querySelectorAll('[data-weight-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weightUnit===get('weightU'))));
+}
+if(['dose','doseHuman'].includes(tool)&&(get('dose')===''||get('weight')==='')){
+ r.innerHTML='<div class="resulthead"><strong>计算结果</strong></div><p class="quiet">请输入已确定的每日剂量与实际体重。仅作计算，不推荐药物剂量，也不判断安全性。</p>';$('#copy').disabled=$('#save').disabled=true;return;
+}
+try{let total=['dose','doseHuman'].includes(tool)?null:volume(get('v'),get('vU'));switch(tool){
+case 'doseHuman':case 'dose':{
+ const a=doseAmount(get('dose'),get('doseU'),get('weight'),get('weightU'),get('stock'),get('stockU')),part=dailyParts(a,get('doseParts'));
+ const add=(label,value)=>{out.push([label+'药物用量',massText(value.mg/1000)]);if(value.ul!==null)out.push([label+'药液体积',volText(value.ul)])};
+ add('每日',a);if(part)add('每次',part);
+ note='仅作换算。请按已审核方案核对每日剂量、分次、浓度及给药途径。';
+ lastText=(tool==='doseHuman'?'人用计算':'小鼠实验计算')+'\n剂量口径：每日剂量'+(part?'；每日等量分 '+part.k+' 次':'')+'\n';
+ if(part){note='每日等量分 '+part.k+' 次；'+note;if(part.ul!==null&&part.ul<1)note+=' 单次体积低于 1 µL，请核对量具精度。';}
+ else note='请填写分几次以计算每次用量。'+note;
+ break;}
+
+
+
+case 'powder':case 'gel':{let g=powder(get('c'),tool==='gel'?'% w/v':get('cU'),total,get('mw'));out=[[tool==='gel'?'琼脂糖':'粉末用量',massText(g)],[tool==='gel'?'电泳缓冲液定容至':'溶剂定容至',volText(total)]];note='先溶解再定容；不是直接加入等量溶剂。';break}
+case 'dilute':case 'buffer':{let x=dilute(get('c1'),tool==='buffer'?'×':get('c1U'),get('c2'),tool==='buffer'?'×':get('c2U'),total);out=volumeResults(x,total,tool==='buffer'?'储备液':'原液','稀释液');note='若体积不能直接相加，应定容至目标体积。';break}
+case 'factor':{let x=factor(get('n'),total);out=volumeResults(x,total,cat==='general'?'抗体/染料原液':'原液','稀释液');if(x<1)note='原液用量低于 1 µL；请核对移液器适用范围，必要时先制备中间稀释液。';break}
+case 'ratio':{let q=ratio(get('a'),get('b'),get('c'),total);out=[['组分 A',volText(q[0])],['组分 B',volText(q[1])],['组分 C',volText(q[2])],['总量',volText(total)]];break}
+case 'samples':{let x=batch(get('count'),total,get('extra'));out=[['基础用量',volText(x.base)],['预留用量',volText(x.total-x.base)],['配制总量',volText(x.total)]];break}
+case 'loading':{let x=loading(total,get('c1'),get('c2'));out=[['已有样本',volText(total)],['加入 Loading Buffer',volText(x)],['混合后总体积',volText(total+x)]];break}
+case 'qpcr':{let x=qpcr(total,get('count'),get('extra'),get('template'),readRows());out=[['每孔 Master Mix',volText(x.master)],['Master Mix 总配制量',volText(x.masterBatch)],['每孔单独加模板',volText(x.template)],['实际模板总量（无预留）',volText(x.templateTotal)]];table='<div class="tablewrap"><table class="mix"><thead><tr><th>组分</th><th>每孔</th><th>批量 Master Mix</th></tr></thead><tbody>'+x.items.map(a=>'<tr><td>'+esc(a.name)+'</td><td>'+volText(a.v)+'</td><td>'+volText(a.batch)+'</td></tr>').join('')+'</tbody></table></div>';note='按 '+x.k+' 孔 × (1 + 预留比例) = '+fmt(x.equivalent)+' 孔当量计算 Master Mix；默认试剂量仅作输入示例，按实际试剂盒填写。';lastText=x.items.map(a=>a.name+'：'+volText(a.v)+'/孔，批量 '+volText(a.batch)).join('\n')+'\n';break}}
+const displayTotal=out.find(([k])=>k==='最终总体积'||k==='总量');r.innerHTML='<div class="resulthead'+(displayTotal?' has-total':'')+'"><strong>计算结果</strong><span class="live-indicator">实时更新</span>'+(displayTotal?'<span class="result-total-summary">总量 '+esc(displayTotal[1])+'</span>':'')+'</div><div class="out">'+out.map(([k,v],i)=>'<div class="item'+(i===0?' item-primary':'')+(k==='最终总体积'||k==='总量'?' item-total':'')+'"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>'+table+(note?'<p class="note">'+esc(note)+'</p>':'');lastText=out.map(x=>x.join('：')).join('\n')+'\n'+lastText+note;valid=true
+}catch(e){r.innerHTML=(get('v')==='0'?'<div class="quiet">体积已清零，点击快捷键或输入新体积。</div>':tool==='factor'&&get('n')==='0'?'<div class="quiet">稀释倍数已清零，点击快捷键或输入新倍数。</div>':'<div class="error" role="status">'+esc(e.message)+'</div>')}
+$('#copy').disabled=$('#save').disabled=!valid}
+function recipes(){try{let a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch{return []}}
+function persist(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{alert('当前浏览器禁止本地存储或空间不足。');return false}}
+function save(){if(!valid)return;let name=prompt('配方名称：');if(!name?.trim())return;let a=recipes();a.push({name:name.trim(),cat,tool,params:current()});if(persist(a))$('#status').textContent='已保存在本设备'}
+function isRecipe(x){return x&&typeof x.name==='string'&&Object.hasOwn(catalogs,x.cat)&&catalogs[x.cat][1].some(y=>y[0]===x.tool)&&x.params&&typeof x.params==='object'&&!Array.isArray(x.params)&&(!x.params.rows||Array.isArray(x.params.rows)&&x.params.rows.every(r=>r&&typeof r.name==='string'&&['string','number'].includes(typeof r.v)))}
+function renderSaved(){let a=recipes();$('#panel').innerHTML='<h1>常用配方</h1><p class="desc">仅保存在当前浏览器；导出备份可在另一设备手动导入。</p>'+(a.length?a.map((x,i)=>'<div class="recipe"><div class="name">'+esc(x.name)+'<div class="quiet">'+esc(catalogs[x.cat]?.[0]||'')+'</div></div><div class="actions"><button class="secondary" data-open="'+i+'" '+(enabledCategories.has(x.cat)?'':'disabled')+'>'+ (enabledCategories.has(x.cat)?'使用':'暂未开放')+'</button><button class="secondary" data-delete="'+i+'">删除</button></div></div>').join(''):'<p class="quiet">暂无收藏。</p>')+'<div class="actions"><button class="secondary" id="export">导出 JSON</button><button class="secondary" id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="note">旧实验模块暂不开放；已有收藏不删除，可导出备份。不同本地 HTML 文件的浏览器存储可能不互通。</p>'}
+function download(s){let u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='LabCalc_recipes_v11.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function closeModeMenu(){const menu=$('#compactModeMenu'),trigger=$('#compactModeTrigger');menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
+function openModeMenu(){const menu=$('#compactModeMenu'),trigger=$('#compactModeTrigger');menu.hidden=false;trigger.setAttribute('aria-expanded','true')}
+document.addEventListener('keydown',e=>{const trigger=$('#compactModeTrigger'),menu=$('#compactModeMenu');if(!e.target.closest('.mode-picker'))return;if(e.key==='Escape'&&!menu.hidden){e.preventDefault();closeModeMenu();trigger.focus({preventScroll:true});return}if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();if(menu.hidden)openModeMenu();const options=[...menu.querySelectorAll('button')];if(!options.length)return;const i=options.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?options.length-1:e.key==='ArrowDown'?(i+1)%options.length:(i<=0?options.length-1:i-1);options[next].focus({preventScroll:true})}});
+document.addEventListener('click',async e=>{if(!e.target.closest('.mode-picker'))closeModeMenu();let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(b.id==='compactModeTrigger'){if($('#compactModeMenu').hidden)openModeMenu();else closeModeMenu();return}if(d.modeOption){selectTab(cat,d.modeOption);$('#compactModeTrigger').focus({preventScroll:true});return}
+if(d.parts){$('#doseParts').value=d.parts;refresh();return}
+if(d.weightUnit){const old=get('weightU'),unit=d.weightUnit;if(old!==unit){const w=$('#weight');if(w.value!==''){const v=Number(w.value)*(old==='kg'?1000:0.001);if(Number.isFinite(v))w.value=Number(v.toPrecision(15));}$('#weightU').value=unit;refresh();}return}
+if(d.pct){let u=percentUnit(),id=tool==='powder'?'c':'c2';if(u){$('#'+id).value=d.pct;$('#'+id+'U').value=u;refresh()}return}if(d.stockx){$('#c1').value=d.stockx;$('#c1U').value='×';$('#c2').value=1;$('#c2U').value='×';refresh();return}if(d.cat){selectTab(d.cat);return}if(d.tool){selectTab(cat,d.tool);return}if(d.id){if(d.id==='v'){try{const next=addVolume(get('v'),get('vU'),d.val,d.unit,volumeActive);$('#v').value=next.value;$('#vU').value=next.unit;volumeActive=true}catch(err){$('#status').textContent=err.message;return}}else if(d.id==='n'){try{$('#n').value=addFactor(get('n'),d.val,factorActive);factorActive=true}catch(err){$('#status').textContent=err.message;return}}else{$('#'+d.id).value=d.val;if(d.unitid)$('#'+d.unitid).value=d.unit}$('#status').textContent='';refresh();return}
+if(d.remove!==undefined){qrows=readRows();qrows.splice(+d.remove,1);renderRows();refresh();return}
+if(d.open!==undefined){let x=recipes()[+d.open];if(isRecipe(x))selectTab(x.cat,x.tool,x.params);return}
+if(d.delete!==undefined){let a=recipes();if(confirm('删除该配方？')){a.splice(+d.delete,1);if(persist(a))renderSaved()}return}
+switch(b.id){case 'clearFactor':$('#n').value='0';factorActive=true;$('#status').textContent='';refresh();break;case 'clearVolume':$('#v').value='0';volumeActive=true;$('#status').textContent='';refresh();break;case 'addrow':qrows=readRows();qrows.push({name:'',v:0});renderRows();refresh();break;case 'reset':delete drafts[cat+':'+tool];render();break;case 'save':save();break;case 'copy':try{await navigator.clipboard.writeText(lastText);$('#status').textContent='已复制'}catch{let t=document.createElement('textarea');t.value=lastText;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();$('#status').textContent=ok?'已复制':'复制失败，请手动选择结果'}break;case 'export':download(JSON.stringify(recipes(),null,2));break;case 'import':$('#file').click();break}});
+document.addEventListener('input',e=>{if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;refresh()}});
+document.addEventListener('change',async e=>{if(e.target.id==='file'){try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a)||!a.every(isRecipe))throw Error('备份格式不适用于 V1.1');if(confirm('导入 '+a.length+' 项配方到当前收藏？'))if(persist([...recipes(),...a]))renderSaved()}catch(err){alert(err.message||'导入失败')}return}if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;refresh()}});
+render();
+// PWA installation and offline cache status. Calculation data never leaves the device.
+let installPrompt=null;
+const pwaButton=document.querySelector('#installApp');
+const pwaGuide=document.querySelector('#installGuide');
+const pwaState=document.querySelector('#offlineState');
+const standalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+if(standalone)pwaButton.hidden=true;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+window.addEventListener('appinstalled',()=>{installPrompt=null;pwaButton.hidden=true;pwaGuide.hidden=true;});
+pwaButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome!=='accepted')pwaGuide.hidden=false;}catch{pwaGuide.hidden=false;}}else{pwaGuide.hidden=!pwaGuide.hidden;}});
+if('serviceWorker' in navigator&&window.isSecureContext){
+ navigator.serviceWorker.register('./sw.js').then(async registration=>{
+   const ready=await navigator.serviceWorker.ready;
+   if(ready.active){pwaState.textContent='离线已就绪';document.querySelector('#installOfflineState').textContent=' 当前离线已就绪。';}
+ }).catch(()=>{pwaState.textContent='本地计算 · 离线未就绪';});
+}else{pwaState.textContent='本地计算 · 离线未就绪';}
+</script></body></html>
