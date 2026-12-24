@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="labcalc-shell" content="1.3.2"><meta name="theme-color" content="#176b62"><meta name="apple-mobile-web-app-title" content="LabCalc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>LabCalc 1.3.2</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="labcalc-shell" content="1.4.6"><meta name="theme-color" content="#176b62"><meta name="apple-mobile-web-app-title" content="LabCalc"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>LabCalc 1.4.6</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:light;--ink:#1b303a;--muted:#66767c;--line:#dce5e5;--accent:#176b62;--pale:#edf6f3;--bg:#f6f8f7} body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select{font:inherit;color:inherit} button{cursor:pointer;touch-action:manipulation} main{max-width:790px;margin:auto;padding:20px 20px 40px} header{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px} .brand{font-weight:800;font-size:24px;letter-spacing:-1px}.brand small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px} .quiet{color:var(--muted);font-size:12px} .tabs,.tools,.chips{display:flex;flex-wrap:wrap;gap:7px}.tabs{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.tabs button,.tools button,.chips button{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;line-height:1.35;white-space:nowrap}.tabs button{font-weight:650}.tabs button.on{background:var(--accent);border-color:var(--accent);color:white}.tools button.on,.chips button.on{background:var(--pale);border-color:#91c9bd;color:var(--accent);font-weight:650}.tools{margin-bottom:14px}.workspace{border:1px solid var(--line);border-radius:16px;background:white;padding:22px;box-shadow:0 3px 15px #203b2c06} h1{font-size:20px;margin:0 0 4px} .desc{color:var(--muted);font-size:13px;margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 15px}.field{min-width:0}.wide{grid-column:1/-1} label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.inputrow{display:flex;gap:6px}.inputrow input{flex:1;width:0}.inputrow select{flex:0 0 auto;width:auto;max-width:49%}input,select{width:100%;height:44px;border:1px solid #cdd9d8;border-radius:8px;padding:7px 10px;background:#fff;min-width:0;font-size:16px}input:focus,select:focus,button:focus-visible{outline:2px solid #70aaa0;outline-offset:1px}.chips{margin-top:8px}.chips button{font-size:12px;padding:6px 9px;min-height:32px}.result{margin-top:22px;border-radius:12px;background:var(--pale);padding:17px}.resulthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.resulthead strong{color:var(--accent);font-size:14px}.resulthead span{font-size:12px;color:var(--muted)} .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{background:white;padding:11px 12px;border-radius:8px;min-width:0}.item span{display:block;color:var(--muted);font-size:12px}.item b{font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}.note{margin:10px 0 0;color:#526960;font-size:12px}.error{color:#9c381e;background:#fff3ec;padding:11px;border-radius:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px;align-items:center}.secondary{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}.secondary:disabled{opacity:.45;cursor:default}.status{font-size:12px;color:var(--muted)}.recipe{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.recipe .name{font-weight:650;overflow-wrap:anywhere}.recipe button{white-space:nowrap}.recipe .actions{margin:0}.qpcrTable{grid-column:1/-1;display:grid;gap:8px}.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,110px) 32px;gap:6px;align-items:center}.qrow button{padding:5px;border:1px solid var(--line);border-radius:7px;background:white}.qrow input{height:40px}.qtablehead{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}.mix{width:100%;border-collapse:collapse;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}.mix td,.mix th{padding:9px 4px;border-bottom:1px solid #cfe4dc;white-space:nowrap}.mix th:first-child,.mix td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}.mix th{font-weight:600;color:#536b63}.mix tr:last-child td{border:0}.foot{font-size:11px;color:var(--muted);margin:18px 0 0;text-align:center}@media(max-width:520px){main{padding:15px 12px 30px}.workspace{padding:15px}.tabs button,.tools button{padding:8px 10px;font-size:13px}.fields{gap:13px 9px}.brand{font-size:22px}.quiet{font-size:11px}.item{padding:9px}.item b{font-size:21px}.inputrow select{padding:6px;max-width:48%}.mix{font-size:12px}.mix th,.mix td{padding:7px 3px}} 
 
@@ -50,7 +50,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .volume-unit-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 @media(max-width:430px){.volume-unit-row{gap:4px}.volume-unit-row button{padding-left:6px;padding-right:6px}}
 
-/* V1.3.2 — lab-bench mobile ergonomics and result hierarchy */
+/* V1.4.6 — lab-bench mobile ergonomics and result hierarchy */
 :root{--ink:#162d30;--muted:#52696a;--line:#d6e2df;--accent:#176b62;--pale:#e5f4ed;--bg:#f1f5f3;--result:#104f48}
 body{font-size:16px;line-height:1.45}
 main{max-width:960px;padding:14px 16px 20px}
@@ -317,7 +317,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #258d78;outline-
 }
 
 
- /* V1.3.2 — crisp neutral surfaces, restrained teal and slate accents. */
+ /* V1.4.6 — crisp neutral surfaces, restrained teal and slate accents. */
  :root{--ink:#21343a;--muted:#607379;--line:#dce5e6;--bg:#f2f6f7;--accent:#11645e;--pale:#eaf4f2}
  body{background:var(--bg)}
  .workspace,#panel{border-color:#dae5e6}
@@ -387,11 +387,53 @@ input:focus,select:focus,button:focus-visible{outline:2px solid #258d78;outline-
 
 .parts-picker{display:flex;flex:0 0 auto;gap:3px;align-items:stretch}
 .parts-picker button{background:#fff;border:1px solid #d1dfe0;border-radius:8px;color:#3f5960;min-width:30px;padding:4px 5px;font-weight:650}
+.animal-picker{align-items:center}.animal-picker .volume-add-mark{font-size:18px;padding:0 1px}.animal-picker button{min-width:36px;background:#e7f3f1;color:#24665e;border-color:#c4ded8}
+.weight-picker{margin:0;gap:4px;flex:0 0 auto}.weight-picker button{min-width:36px;min-height:38px;white-space:nowrap}.weight-picker .volume-add-mark{flex:0 0 auto}
+#panel[data-mode="dose"] .weight-entry .inputrow{max-width:none;gap:4px}
+#panel[data-mode="dose"] .weight-entry .inputrow #weight{flex:1 1 0;min-width:44px;width:0}
+#panel[data-mode="dose"] .weight-entry .inputrow #weightU{flex:0 0 60px;width:60px;min-width:60px;max-width:60px}
+@media(max-width:700px){#panel[data-mode="dose"] .fields>.weight-entry{grid-template-columns:auto minmax(0,1fr);gap:5px}
+#panel[data-mode="dose"] .weight-entry label{white-space:nowrap;font-size:12px}
+#panel[data-mode="dose"] .weight-entry .inputrow #weightU{flex-basis:51px;width:51px;min-width:51px;max-width:51px;padding:4px 4px}
+#panel[data-mode="dose"] .weight-picker{gap:3px}
+#panel[data-mode="dose"] .weight-picker button{min-width:30px;padding:4px 3px;font-size:13px}
+#panel[data-mode="dose"] .weight-picker .volume-add-mark{font-size:16px}}
+
 .parts-picker button[aria-pressed="true"]{background:#12645c;border-color:#12645c;color:white}
 @media(max-width:700px){#panel:is([data-mode="dose"],[data-mode="doseHuman"]) #doseParts{min-width:34px;padding:4px} .parts-picker button{min-width:25px;padding:4px 3px}}
+
+/* Single-page module switch; existing calculator UI remains untouched. */
+#moduleSwitch{display:flex;gap:4px;padding:3px;background:#e8efee;border:1px solid #dbe5e3;border-radius:9px;max-width:280px;margin-bottom:8px}
+#moduleSwitch button{flex:1;min-height:34px;padding:5px 12px;background:transparent;border:1px solid transparent;border-radius:6px;color:#49645f;font-weight:650;font-size:14px;line-height:1.25}
+#moduleSwitch button[aria-pressed="true"]{background:#11645e;border-color:#11645e;color:#fff}
+#tabs button[data-cat="general"].on{display:none}
+@media(max-width:700px){#moduleSwitch{grid-column:1/-1;width:100%;max-width:none;margin:0}#moduleSwitch button{min-height:32px}}
+@media(max-width:700px) and (max-height:620px){#moduleSwitch{padding:2px}#moduleSwitch button{min-height:29px;padding:4px 8px}}
+
+/* Align all research dose labels, numeric fields and suffix controls. */
+#panel[data-mode="dose"] .fields{grid-template-columns:minmax(0,1fr);gap:10px}
+#panel[data-mode="dose"] .fields>.field{grid-column:1/-1;display:grid;grid-template-columns:clamp(74px,26%,132px) minmax(0,1fr);gap:6px;align-items:center}
+#panel[data-mode="dose"] .fields>.field label{margin:0;font-size:13px;line-height:1.3;white-space:normal}
+#panel[data-mode="dose"] .fields>.field .inputrow{display:grid;grid-template-columns:minmax(0,1fr) clamp(144px,53%,240px);width:100%;max-width:none;gap:6px;align-items:stretch}
+#panel[data-mode="dose"] .fields>.field .inputrow>input{width:100%;max-width:none;min-width:0;height:42px;min-height:42px;padding:5px 7px}
+#panel[data-mode="dose"] .dose-suffix{display:flex;align-items:center;gap:4px;min-width:0;width:100%}
+#panel[data-mode="dose"] .fields>.field .inputrow .dose-suffix select{width:100%;min-width:0;max-width:none;flex:1 1 0;height:42px;min-height:42px;font-size:13px;padding:4px 5px}
+#panel[data-mode="dose"] .fields>.field .inputrow .dose-suffix #weightU{flex:0 0 49px;min-width:49px;width:49px;max-width:49px}
+#panel[data-mode="dose"] .dose-suffix .parts-picker{flex:1 1 0;min-width:0;gap:4px;align-items:center}
+#panel[data-mode="dose"] .dose-suffix .parts-picker button{flex:1 1 0;min-width:0;min-height:42px;height:42px;padding:4px 2px;font-size:13px;white-space:nowrap}
+#panel[data-mode="dose"] .dose-suffix .quiet{align-self:center;margin:0;flex:0 0 auto;white-space:nowrap}
+#panel[data-mode="dose"] .dose-suffix .volume-add-mark{font-size:16px;padding:0;margin:0;align-self:center}
+@media(max-width:380px){#panel[data-mode="dose"] .fields>.field .inputrow{grid-template-columns:minmax(0,1fr) 138px;gap:4px}
+#panel[data-mode="dose"] .fields>.field label{font-size:12px}
+#panel[data-mode="dose"] .dose-suffix .parts-picker{gap:3px}
+#panel[data-mode="dose"] .dose-suffix .weight-picker button{font-size:12px}
+#panel[data-mode="dose"] .dose-suffix{gap:3px}}
+#panel[data-mode="dose"] .fields>.weight-entry .inputrow>#weight{width:100%;min-width:0;max-width:none}
+#panel[data-mode="dose"] .fields>.dose-entry .inputrow .dose-suffix #doseU{width:100%;flex:1 1 0;min-width:0;max-width:none}
+#panel[data-mode="dose"] label[for="stock"] .optional{white-space:nowrap}
 </style></head><body><main>
-<header><div class="brand">LabCalc <small>1.3.2</small></div><div class="app-state"><span id="offlineState" class="quiet">本地计算</span><button type="button" class="install-help" id="installApp">安装 App</button></div></header><div id="installGuide" class="install-panel" hidden><p>iPhone / iPad：使用 Safari，点“分享” → “添加到主屏幕”。</p><p>Android：在 Chrome 菜单选择“安装应用”或“添加到主屏幕”。</p><p>首次打开后等待离线准备完成；常用配方仅保存在当前设备。<span id="installOfflineState"></span></p></div>
-<nav class="tabs" id="tabs" aria-label="实验分类"></nav><nav class="tools" id="tools" aria-label="计算类型"></nav><div id="compactModes" hidden><label id="compactModeLabel" for="compactModeTrigger">计算模式</label><div class="mode-picker"><button type="button" id="compactModeTrigger" aria-labelledby="compactModeLabel compactModeValue" aria-expanded="false" aria-controls="compactModeMenu"><span id="compactModeValue"></span></button><div id="compactModeMenu" role="group" aria-label="选择计算模式" hidden></div></div></div><section class="workspace" id="panel"></section>
+<header><div class="brand">LabCalc <small>1.4.6</small></div><div class="app-state"><span id="offlineState" class="quiet">本地计算</span><button type="button" class="install-help" id="installApp">安装 App</button></div></header><div id="installGuide" class="install-panel" hidden><p>iPhone / iPad：使用 Safari，点“分享” → “添加到主屏幕”。</p><p>Android：在 Chrome 菜单选择“安装应用”或“添加到主屏幕”。</p><p>首次打开后等待离线准备完成；常用配方仅保存在当前设备。<span id="installOfflineState"></span></p></div>
+<nav class="tabs" id="tabs" aria-label="常用配方"></nav><nav id="moduleSwitch" aria-label="计算模块"><button type="button" data-module="research" aria-pressed="true">科研</button><button type="button" data-module="clinical" aria-pressed="false">临床</button></nav><nav class="tools" id="tools" aria-label="计算类型"></nav><div id="compactModes" hidden><label id="compactModeLabel" for="compactModeTrigger">计算模式</label><div class="mode-picker"><button type="button" id="compactModeTrigger" aria-labelledby="compactModeLabel compactModeValue" aria-expanded="false" aria-controls="compactModeMenu"><span id="compactModeValue"></span></button><div id="compactModeMenu" role="group" aria-label="选择计算模式" hidden></div></div></div><section class="workspace" id="panel"></section>
 <p class="foot">配方与浓度请按实际试剂说明书核对。计算仅在本设备完成。</p>
 </main>
 <script>
@@ -424,6 +466,20 @@ function addFactor(current,amount,active){
  const sum=base+pos(amount,'增加倍数');
  if(!Number.isFinite(sum))throw Error('倍数过大');
  return Number(sum.toPrecision(15));
+}
+function addWeightGrams(current,unit,grams){
+ const scale=unit==='g'?1:unit==='kg'?1000:0;
+ if(!scale)throw Error('体重单位无效');
+ const base=current===''?0:n(current,'体重');
+ const sum=base+pos(grams,'增加体重')/scale;
+ if(!Number.isFinite(sum))throw Error('体重过大');
+ return Number(sum.toPrecision(15));
+}
+function addAnimalCount(current,amount,active){
+ const base=active&&current!==''?n(current,'动物数量'):0;
+ const sum=base+count(amount);
+ if(!Number.isSafeInteger(base)||!Number.isSafeInteger(sum))throw Error('动物数量须为有效整数');
+ return sum;
 }
 function doseAmount(dose,doseUnit,weight,weightUnit,stock,stockUnit){
  const du={'mg/kg':1,'µg/kg':.001},wu={'g':.001,'kg':1},su={'mg/mL':1,'µg/mL':.001,'g/L':1};
@@ -464,10 +520,18 @@ function migrateDailyRecipe(p){
 }
 // END ENGINE
 const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const catalogs={general:['通用',[['powder','粉末 + 液体'],['factor','抗体/染料 + 稀释液'],['dilute','浓缩液 + 液体'],['ratio','比例混合'],['doseHuman','剂量 × 体重（人）'],['dose','剂量 × 体重（鼠）']]],wb:['WB',[['factor','一抗 / 二抗'],['powder','封闭液'],['buffer','缓冲液稀释'],['loading','上样缓冲液'],['samples','膜数配液']]],if:['IF',[['factor','一抗 / 二抗'],['samples','切片 / 孔数配液'],['powder','封闭液（粉末）'],['dilute','液体配制 / DAPI']]],dna:['DNA 电泳',[['gel','琼脂糖凝胶'],['buffer','电泳缓冲液'],['loading','Loading Buffer'],['dilute','DNA 稀释']]],qpcr:['qPCR',[['qpcr','反应体系'],['dilute','引物 / DNA 稀释'],['factor','倍数稀释']]],saved:['常用配方',[]]};
+const catalogs={general:['通用',[['powder','粉末 + 液体'],['factor','抗体/染料 + 稀释液'],['dilute','浓缩液 + 液体'],['ratio','比例混合'],['doseHuman','剂量 × 体重'],['dose','剂量 × 体重']]],wb:['WB',[['factor','一抗 / 二抗'],['powder','封闭液'],['buffer','缓冲液稀释'],['loading','上样缓冲液'],['samples','膜数配液']]],if:['IF',[['factor','一抗 / 二抗'],['samples','切片 / 孔数配液'],['powder','封闭液（粉末）'],['dilute','液体配制 / DAPI']]],dna:['DNA 电泳',[['gel','琼脂糖凝胶'],['buffer','电泳缓冲液'],['loading','Loading Buffer'],['dilute','DNA 稀释']]],qpcr:['qPCR',[['qpcr','反应体系'],['dilute','引物 / DNA 稀释'],['factor','倍数稀释']]],saved:['常用配方',[]]};
 const enabledCategories=new Set(['general','saved']);
-const psets={general:[[100,'µL'],[200,'µL'],[500,'µL'],[1,'mL'],[5,'mL'],[12.5,'mL'],[50,'mL'],[500,'mL']],wb:[[1,'mL'],[5,'mL'],[12.5,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],if:[[100,'µL'],[200,'µL'],[500,'µL'],[600,'µL'],[1,'mL'],[5,'mL'],[10,'mL']],dna:[[5,'mL'],[10,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],qpcr:[[10,'µL'],[20,'µL'],[25,'µL'],[50,'µL'],[100,'µL'],[200,'µL']]};
-let cat='general',tool='powder',lastText='',valid=false;const drafts={},KEY='labcalc_saved_v11';let qrows=[],volumeActive=false,factorActive=false;
+const psets={general:[[50,'µL'],[100,'µL'],[200,'µL'],[500,'µL'],[1,'mL'],[5,'mL'],[12.5,'mL'],[50,'mL'],[500,'mL']],wb:[[1,'mL'],[5,'mL'],[12.5,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],if:[[100,'µL'],[200,'µL'],[500,'µL'],[600,'µL'],[1,'mL'],[5,'mL'],[10,'mL']],dna:[[5,'mL'],[10,'mL'],[25,'mL'],[50,'mL'],[500,'mL']],qpcr:[[10,'µL'],[20,'µL'],[25,'µL'],[50,'µL'],[100,'µL'],[200,'µL']]};
+const NAV_KEY='labcalc_navigation_v140';
+const moduleTools={research:['powder','factor','dilute','ratio','dose'],clinical:['doseHuman']};
+function readNav(){const base={module:'research',research:'powder',clinical:'doseHuman'};try{const saved=JSON.parse(localStorage.getItem(NAV_KEY)||'null');if(saved&&typeof saved==='object'){if(Object.hasOwn(moduleTools,saved.module))base.module=saved.module;for(const m of Object.keys(moduleTools))if(moduleTools[m].includes(saved[m]))base[m]=saved[m]}}catch{}return base}
+const navigation=readNav();
+let activeModule=navigation.module;
+function rememberNav(){try{localStorage.setItem(NAV_KEY,JSON.stringify(navigation))}catch{}}
+function moduleForTool(t){return t==='doseHuman'?'clinical':'research'}
+function modeList(){return cat==='general'?catalogs.general[1].filter(([id])=>moduleTools[activeModule].includes(id)):catalogs[cat][1]}
+let cat='general',tool=navigation[activeModule],lastText='',valid=false;const drafts={},KEY='labcalc_saved_v11';let qrows=[],volumeActive=false,factorActive=false,animalActive=false;
 const concOptions=['mg/mL','µg/mL','ng/µL','µg/µL','g/L','mg/L','M','mM','µM','×','% v/v','% w/v'];const powderOptions=['% w/v','mg/mL','µg/mL','ng/µL','g/L','mg/L','M','mM','µM'];
 function sels(id,opts,chosen){return '<select id="'+id+'">'+opts.map(u=>'<option value="'+esc(u)+'" '+(u===chosen?'selected':'')+'>'+esc(u)+'</option>').join('')+'</select>'}
 function input(id,value,type='number'){return '<input id="'+id+'" type="'+type+'" '+(type==='number'?'inputmode="decimal" min="0" step="any"':'')+' value="'+esc(value)+'">'}
@@ -481,29 +545,31 @@ function chipHtml(id,vals,unitId){
 }
 function f(label,id,value,opts=null,chosen=null,chips=null,wide=false){return '<div class="field '+(wide?'wide':'')+'"><label for="'+id+'">'+label+'</label><div class="inputrow">'+input(id,value)+(opts?sels(id+'U',opts,chosen):'')+'</div>'+(chips?chipHtml(id,chips,opts?id+'U':null):'')+(cat==='general'&&tool==='dilute'&&id==='c1'?'<div class="chips">'+[2,5,10,20,50,100].map(v=>'<button type="button" data-stockx="'+v+'">'+v+'×</button>').join('')+'</div>':'')+((tool==='powder'&&id==='c'||tool==='dilute'&&id==='c2')?'<div id="pctTips" class="quiet" style="margin-top:6px"></div><div id="pctChips" class="chips">'+[3,5,10].map(x=>'<button type="button" data-pct="'+x+'">'+x+'%</button>').join('')+'</div>':'')+'</div>'}
 function vf(label='最终总体积',def=null,unit=null,choices=null){let d=cat==='if'?[500,'µL']:cat==='qpcr'?[20,'µL']:cat==='wb'?[25,'mL']:[50,'mL'];return '<div class="field wide volume-field"><div><label for="v">'+label+'</label><div class="inputrow">'+input('v',def??d[0])+sels('vU',Object.keys(volumes),unit??d[1])+'<button type="button" class="clear-volume" id="clearVolume" title="清零并重新累计">清零</button></div></div>'+chipHtml('v',choices??psets[cat],'vU')+'</div>'}
-function factorField(){return '<div class="field"><label for="n">稀释倍数（1:N）</label><div class="inputrow">'+input('n',cat==='if'?200:1000)+'<button type="button" class="clear-volume" id="clearFactor" title="清零并重新累计">清零</button></div>'+chipHtml('n',[10,50,100,500,1000,5000],null)+'</div>'}
+function factorField(){return '<div class="field"><label for="n">稀释倍数（1:N）</label><div class="inputrow">'+input('n',200)+'<button type="button" class="clear-volume" id="clearFactor" title="清零并重新累计">清零</button></div>'+chipHtml('n',[10,50,100,500,1000,5000],null)+'</div>'}
 function get(id){return $('#'+id)?.value}
 function current(){let r={};$('#panel')?.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type!=='file')r[e.id]=e.value});if(tool==='qpcr')r.rows=readRows();return r}
-function stash(){if(cat!=='saved'&&$('#panel').querySelector('input'))drafts[cat+':'+tool]={...current(),volumeActive,factorActive}}
+function stash(){if(cat!=='saved'&&$('#panel').querySelector('input'))drafts[cat+':'+tool]={...current(),volumeActive,factorActive,animalActive}}
 function restore(p){if(!p)return;if(['dose','doseHuman'].includes(tool)){const migrated=migrateDailyRecipe(p);p=migrated.params;if(migrated.review)$('#status').textContent='旧配方不是明确的每日剂量，请重新确认并输入每日剂量。';}Object.entries(p).forEach(([id,value])=>{let el=$('#'+id);if(el&&typeof value!=='object')el.value=value});if(tool==='qpcr'&&Array.isArray(p.rows)){qrows=p.rows.map(x=>({...x}));renderRows()}}
-function selectTab(c,t,params){if(!enabledCategories.has(c))return;stash();cat=c;tool=t||catalogs[c][1][0]?.[0]||'saved';render(params)}
-function render(params){$('#panel').dataset.mode=tool;const draft=drafts[cat+':'+tool];volumeActive=params?true:!!draft?.volumeActive;factorActive=params?true:!!draft?.factorActive;$('#tabs').innerHTML=Object.entries(catalogs).filter(([id])=>enabledCategories.has(id)).map(([id,[name]])=>'<button data-cat="'+id+'" class="'+(id===cat?'on':'')+'">'+name+'</button>').join('');
-$('#tools').innerHTML=catalogs[cat][1].map(([id,label])=>'<button class="'+(id===tool?'on':'')+'" data-tool="'+id+'" aria-label="'+esc(label)+'">'+label.split(' + ').map((part,i)=>'<span class="mode-part">'+(i?' + ':'')+esc(part)+'</span>').join('')+'</button>').join('');
-$('#compactModes').hidden=cat==='saved';closeModeMenu();$('#compactModeValue').textContent=catalogs[cat][1].find(([id])=>id===tool)?.[1]||'';$('#compactModeMenu').innerHTML=catalogs[cat][1].map(([id,label])=>'<button type="button" data-mode-option="'+id+'" '+(id===tool?'aria-current="true"':'')+'>'+esc(label)+'</button>').join('');if(cat==='saved'){renderSaved();return}let title=catalogs[cat][1].find(x=>x[0]===tool)[1],d='',fields='';
+function selectTab(c,t,params){if(!enabledCategories.has(c))return;stash();cat=c;if(c==='general'){if(t&&catalogs.general[1].some(([id])=>id===t))activeModule=moduleForTool(t);tool=t&&moduleTools[activeModule].includes(t)?t:navigation[activeModule];navigation.module=activeModule;navigation[activeModule]=tool;rememberNav()}else tool='saved';render(params)}
+function selectModule(m){if(!Object.hasOwn(moduleTools,m)||m===activeModule)return;stash();activeModule=m;navigation.module=m;rememberNav();if(cat!=='saved'){cat='general';tool=navigation[m]}render()}
+function render(params){document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===activeModule)));$('#panel').dataset.mode=tool;const draft=drafts[cat+':'+tool];volumeActive=params?true:!!draft?.volumeActive;factorActive=params?true:!!draft?.factorActive;animalActive=params?Object.hasOwn(params,'animalCount'):!!draft?.animalActive;$('#tabs').innerHTML=Object.entries(catalogs).filter(([id])=>enabledCategories.has(id)).map(([id,[name]])=>'<button data-cat="'+id+'" class="'+(id===cat?'on':'')+'">'+(id==='general'?'返回计算':name)+'</button>').join('');
+$('#tools').innerHTML=modeList().map(([id,label])=>'<button class="'+(id===tool?'on':'')+'" data-tool="'+id+'" aria-label="'+esc(label)+'">'+label.split(' + ').map((part,i)=>'<span class="mode-part">'+(i?' + ':'')+esc(part)+'</span>').join('')+'</button>').join('');
+$('#compactModes').hidden=cat==='saved';closeModeMenu();$('#compactModeValue').textContent=catalogs[cat][1].find(([id])=>id===tool)?.[1]||'';$('#compactModeMenu').innerHTML=modeList().map(([id,label])=>'<button type="button" data-mode-option="'+id+'" '+(id===tool?'aria-current="true"':'')+'>'+esc(label)+'</button>').join('');if(cat==='saved'){renderSaved();return}let title=catalogs[cat][1].find(x=>x[0]===tool)[1],d='',fields='';
 switch(tool){
-case 'powder':d='根据目标浓度计算称量质量，溶解后定容。';fields=f('目标浓度','c',cat==='wb'?5:cat==='if'?3:1,powderOptions,'% w/v')+'<div class="field" id="mwWrap">'+f('分子量（g/mol）','mw','')+'</div>'+vf();break;
+case 'powder':d='根据目标浓度计算称量质量，溶解后定容。';fields=f('目标浓度','c',cat==='if'?3:5,powderOptions,'% w/v')+'<div class="field" id="mwWrap">'+f('分子量（g/mol）','mw','')+'</div>'+vf();break;
 case 'gel':d='输入琼脂糖质量体积百分比及目标凝胶总体积。';fields=f('琼脂糖浓度（% w/v）','c',1,null,null,[.5,.8,1,1.5,2,2.5,3])+vf('凝胶总体积',50,'mL',psets.dna);break;
-case 'dilute':d='C₁V₁ = C₂V₂；浓度可使用同类型的不同单位。';fields=f('原液浓度','c1',20,concOptions,cat==='qpcr'?'µM':'mg/mL')+f('目标浓度','c2',1,concOptions,cat==='qpcr'?'µM':'mg/mL')+vf();break;
+case 'dilute':d='C₁V₁ = C₂V₂；浓度可使用同类型的不同单位。';fields=f('原液浓度','c1',20,concOptions,cat==='qpcr'?'µM':cat==='general'?'×':'mg/mL')+f('目标浓度','c2',1,concOptions,cat==='qpcr'?'µM':cat==='general'?'×':'mg/mL')+(cat==='general'?vf('最终总体积',500,'mL'):vf());break;
 case 'buffer':d='按储备液到工作液的倍数计算；不预设具体配方。';fields=f('储备液（×）','c1',10,null,null,[2,5,10,20,50,100])+f('工作液（×）','c2',1,null,null,[.5,1,2])+vf('最终总体积',500,'mL',psets[cat]);break;
-case 'factor':d='1:N 指原液占最终体积的 1/N。';fields=factorField()+vf();break;
-case 'doseHuman':case 'dose':d='根据已确定的剂量、体重及给药频次换算。';fields='<div class="field dose-entry"><label for="dose">每日剂量</label><div class="inputrow">'+input('dose','').replace('id="dose"','id="dose" aria-label="每日剂量数值"')+sels('doseU',['mg/kg','µg/kg'],'mg/kg')+'</div></div><div class="field weight-entry"><label for="weight">实际体重</label><div class="inputrow">'+input('weight','')+'<select id="weightU" hidden aria-label="体重单位"><option value="g">g</option><option value="kg" '+(tool==='doseHuman'?'selected':'')+'>kg</option></select><div class="weight-unit-picker" role="group" aria-label="体重单位"><button type="button" data-weight-unit="g" aria-pressed="true">g</button><button type="button" data-weight-unit="kg" aria-pressed="false">kg</button></div></div></div>'+'<div class="field wide"><label for="doseParts">分几次</label><div class="inputrow">'+input('doseParts','').replace('step="any"','step="1"').replace('inputmode="decimal"','inputmode="numeric"').replace('min="0"','min="1" placeholder="次数"')+'<div class="parts-picker" role="group" aria-label="分次快捷键">'+[1,2,3,4].map(k=>'<button type="button" data-parts="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div></div></div>'+f('药液浓度（选填）','stock','',['mg/mL','µg/mL','g/L'],'mg/mL',null,true);break;
+case 'factor':d='1:N 指原液占最终体积的 1/N。';fields=factorField()+(cat==='general'?vf('最终总体积',400,'µL'):vf());break;
+case 'doseHuman':case 'dose':d='根据已确定的剂量、体重及给药频次换算。';fields='<div class="field dose-entry"><label for="dose">每日剂量</label><div class="inputrow">'+input('dose','').replace('id="dose"','id="dose" aria-label="每日剂量数值"')+sels('doseU',['mg/kg','µg/kg'],'mg/kg')+'</div></div><div class="field weight-entry"><label for="weight">实际体重</label><div class="inputrow">'+input('weight','')+''+sels('weightU',['g','kg'],tool==='doseHuman'?'kg':'g').replace('id="weightU"','id="weightU" aria-label="体重单位"')+(tool==='dose'?'<div class="parts-picker animal-picker weight-picker" role="group" aria-label="累加体重"><span class="volume-add-mark" aria-hidden="true">+</span>'+[5,10].map(k=>'<button type="button" data-weight-add="'+k+'" aria-label="增加 '+k+' g">'+k+'</button>').join('')+'</div>':'')+'</div></div>'+'<div class="field wide"><label for="doseParts">分几次</label><div class="inputrow">'+input('doseParts',tool==='dose'?1:'').replace('step="any"','step="1"').replace('inputmode="decimal"','inputmode="numeric"').replace('min="0"','min="1" placeholder="次数"')+'<div class="parts-picker" role="group" aria-label="分次快捷键">'+[1,2,3,4].map(k=>'<button type="button" data-parts="'+k+'" aria-pressed="false">'+k+'</button>').join('')+'</div></div></div>'+(tool==='dose'?'<div class="field wide"><label for="animalCount">动物数量</label><div class="inputrow">'+input('animalCount',1).replace('step="any"','step="1"').replace('inputmode="decimal"','inputmode="numeric"').replace('min="0"','min="1"')+'<span class="quiet">只</span><div class="parts-picker animal-picker" role="group" aria-label="累加动物数量"><span class="volume-add-mark" aria-hidden="true">+</span>'+[4,6].map(k=>'<button type="button" data-animals="'+k+'" aria-label="添加 '+k+' 只">'+k+'</button>').join('')+'</div></div></div>':'')+f('药液浓度（选填）','stock','',['mg/mL','µg/mL','g/L'],'mg/mL',null,true);break;
 case 'ratio':d='按体积份数混合；仅适用于可按体积直接混合的液体。';fields=f('组分 A（份）','a',1)+f('组分 B（份）','b',1)+f('组分 C（份）','c',0)+vf();break;
 case 'samples':d='根据样本数量、每份用量及预留比例计算。';fields=f('样本数','count',12,null,null,[4,6,8,12,24,48,96])+f('预留（%）','extra',10,null,null,[0,5,10,15,20])+vf('每份用量',cat==='if'?200:12.5,cat==='if'?'µL':'mL',psets[cat]);break;
 case 'loading':d='已知样本体积，计算达到目标倍数需要加入的 Loading Buffer。';fields=f('Loading Buffer 储备液（×）','c1',6,null,null,[2,4,5,6,10])+f('目标倍数（×）','c2',1,null,null,[1,2])+vf('已有样本体积',10,'µL',[[5,'µL'],[10,'µL'],[15,'µL'],[20,'µL'],[25,'µL'],[50,'µL']]);break;
 case 'qpcr':d='编辑每孔试剂体积；补足液自动计算。模板单独加，不计入 Master Mix。';fields=vf('每孔总体积',20,'µL',[[10,'µL'],[20,'µL'],[25,'µL'],[50,'µL']])+f('实际孔数','count',12,null,null,[4,8,12,24,48,96])+f('Master Mix 预留（%）','extra',10,null,null,[0,5,10,15,20])+f('每孔模板量（µL）','template',2,null,null,[0,1,2,5],true)+'<div class="qpcrTable"><div class="qrow qtablehead"><span>试剂（可修改）</span><span>每孔 µL</span><span></span></div><div id="qrows"></div><button class="secondary" id="addrow" type="button">＋ 添加试剂</button></div>';qrows=[{name:'Master Mix（示例）',v:10},{name:'Forward primer',v:.4},{name:'Reverse primer',v:.4}];break;
 }
 $('#panel').innerHTML='<h1>'+title+'</h1><p class="desc">'+d+'</p><div class="fields">'+fields+'</div><div id="result" class="result" aria-live="polite"></div><div class="actions"><button class="secondary" id="copy">复制结果</button><button class="secondary" id="save">收藏配方</button><button class="secondary" id="reset">重置</button><span id="status" class="status"></span></div>';
-if(tool==='qpcr')renderRows();restore(params||draft);refresh()}
+if(tool==='dose'){const stockLabel=$('#panel label[for=stock]');if(stockLabel)stockLabel.innerHTML='药液浓度<span class="optional">（选填）</span>';document.querySelectorAll('#panel .fields>.field .inputrow').forEach(row=>{const suffix=document.createElement('div');suffix.className='dose-suffix';while(row.children.length>1)suffix.append(row.children[1]);row.append(suffix)})}
+if(tool==='qpcr')renderRows();restore(params||draft);if($('#weightU'))$('#weightU').dataset.previousUnit=get('weightU');refresh()}
 function readRows(){return [...document.querySelectorAll('#qrows .qrow')].map(r=>({name:r.querySelector('input[type=text]').value,v:r.querySelector('input[type=number]').value}))}
 function renderRows(){$('#qrows').innerHTML=qrows.map((r,i)=>'<div class="qrow"><input aria-label="试剂名称" type="text" value="'+esc(r.name)+'"><input aria-label="每孔试剂体积" type="number" inputmode="decimal" min="0" step="any" value="'+esc(r.v)+'"><button type="button" data-remove="'+i+'" aria-label="删除该试剂">×</button></div>').join('')}
 function volumeResults(x,total,name='原液',sol='稀释液'){let remain=Math.max(0,total-x);return [[name,volText(x)],[sol,volText(remain)],['最终总体积',volText(total)]]}
@@ -515,7 +581,8 @@ document.querySelectorAll('.chips button[data-id]').forEach(b=>b.classList.toggl
 if(['dose','doseHuman'].includes(tool)){
  $('#doseU').querySelectorAll('option').forEach(o=>{o.textContent=o.value+'/日'});
  document.querySelectorAll('[data-parts]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.parts===get('doseParts'))));
- document.querySelectorAll('[data-weight-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weightUnit===get('weightU'))));
+ document.querySelectorAll('[data-weight-add]').forEach(b=>{const unit=get('weightU'),amount=Number(b.dataset.weightAdd)/(unit==='kg'?1000:1);b.textContent=String(amount);b.setAttribute('aria-label','增加 '+amount+' '+unit)});
+
 }
 if(['dose','doseHuman'].includes(tool)&&(get('dose')===''||get('weight')==='')){
  r.innerHTML='<div class="resulthead"><strong>计算结果</strong></div><p class="quiet">请输入已确定的每日剂量与实际体重。仅作计算，不推荐药物剂量，也不判断安全性。</p>';$('#copy').disabled=$('#save').disabled=true;return;
@@ -524,11 +591,17 @@ try{let total=['dose','doseHuman'].includes(tool)?null:volume(get('v'),get('vU')
 case 'doseHuman':case 'dose':{
  const a=doseAmount(get('dose'),get('doseU'),get('weight'),get('weightU'),get('stock'),get('stockU')),part=dailyParts(a,get('doseParts'));
  const add=(label,value)=>{out.push([label+'药物用量',massText(value.mg/1000)]);if(value.ul!==null)out.push([label+'药液体积',volText(value.ul)])};
- add('每日',a);if(part)add('每次',part);
+ if(tool==='dose'){
+   const k=count(get('animalCount'));
+   const scaled=value=>{const mg=value.mg*k,ul=value.ul===null?null:value.ul*k;if(!Number.isFinite(mg)||(ul!==null&&!Number.isFinite(ul)))throw Error('全组用量超出有效范围');return {mg,ul}};
+   add('单只每日',a);if(part&&part.k!==1)add('单只每次',part);
+   if(k>1){add('全组每日',scaled(a));if(part&&part.k!==1)add('全组每次',scaled(part));}
+ }else {add('每日',a);if(part)add('每次',part);}
  note='仅作换算。请按已审核方案核对每日剂量、分次、浓度及给药途径。';
  lastText=(tool==='doseHuman'?'人用计算':'小鼠实验计算')+'\n剂量口径：每日剂量'+(part?'；每日等量分 '+part.k+' 次':'')+'\n';
  if(part){note='每日等量分 '+part.k+' 次；'+note;if(part.ul!==null&&part.ul<1)note+=' 单次体积低于 1 µL，请核对量具精度。';}
  else note='请填写分几次以计算每次用量。'+note;
+ if(tool==='dose'){const k=count(get('animalCount'));lastText+='动物数量：'+k+' 只\n';if(k>1)note='全组按 '+k+' 只相同输入体重计算；体重不同应逐只计算后汇总。'+note;}
  break;}
 
 
@@ -547,21 +620,25 @@ function recipes(){try{let a=JSON.parse(localStorage.getItem(KEY)||'[]');return 
 function persist(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{alert('当前浏览器禁止本地存储或空间不足。');return false}}
 function save(){if(!valid)return;let name=prompt('配方名称：');if(!name?.trim())return;let a=recipes();a.push({name:name.trim(),cat,tool,params:current()});if(persist(a))$('#status').textContent='已保存在本设备'}
 function isRecipe(x){return x&&typeof x.name==='string'&&Object.hasOwn(catalogs,x.cat)&&catalogs[x.cat][1].some(y=>y[0]===x.tool)&&x.params&&typeof x.params==='object'&&!Array.isArray(x.params)&&(!x.params.rows||Array.isArray(x.params.rows)&&x.params.rows.every(r=>r&&typeof r.name==='string'&&['string','number'].includes(typeof r.v)))}
-function renderSaved(){let a=recipes();$('#panel').innerHTML='<h1>常用配方</h1><p class="desc">仅保存在当前浏览器；导出备份可在另一设备手动导入。</p>'+(a.length?a.map((x,i)=>'<div class="recipe"><div class="name">'+esc(x.name)+'<div class="quiet">'+esc(catalogs[x.cat]?.[0]||'')+'</div></div><div class="actions"><button class="secondary" data-open="'+i+'" '+(enabledCategories.has(x.cat)?'':'disabled')+'>'+ (enabledCategories.has(x.cat)?'使用':'暂未开放')+'</button><button class="secondary" data-delete="'+i+'">删除</button></div></div>').join(''):'<p class="quiet">暂无收藏。</p>')+'<div class="actions"><button class="secondary" id="export">导出 JSON</button><button class="secondary" id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="note">旧实验模块暂不开放；已有收藏不删除，可导出备份。不同本地 HTML 文件的浏览器存储可能不互通。</p>'}
+function renderSaved(){let a=recipes().map((x,i)=>({x,i})).filter(({x})=>moduleForTool(x.tool)===activeModule);$('#panel').innerHTML='<h1>常用配方</h1><p class="desc">当前模块收藏；导出备份包含全部模块。</p>'+(a.length?a.map(({x,i})=>'<div class="recipe"><div class="name">'+esc(x.name)+'<div class="quiet">'+esc(catalogs[x.cat]?.[1]?.find(([id])=>id===x.tool)?.[1]||catalogs[x.cat]?.[0]||'')+'</div></div><div class="actions"><button class="secondary" data-open="'+i+'" '+(enabledCategories.has(x.cat)?'':'disabled')+'>'+ (enabledCategories.has(x.cat)?'使用':'暂未开放')+'</button><button class="secondary" data-delete="'+i+'">删除</button></div></div>').join(''):'<p class="quiet">暂无收藏。</p>')+'<div class="actions"><button class="secondary" id="export">导出 JSON</button><button class="secondary" id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="note">旧实验模块暂不开放；已有收藏不删除，可导出备份。不同本地 HTML 文件的浏览器存储可能不互通。</p>'}
 function download(s){let u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='LabCalc_recipes_v11.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function closeModeMenu(){const menu=$('#compactModeMenu'),trigger=$('#compactModeTrigger');menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
 function openModeMenu(){const menu=$('#compactModeMenu'),trigger=$('#compactModeTrigger');menu.hidden=false;trigger.setAttribute('aria-expanded','true')}
 document.addEventListener('keydown',e=>{const trigger=$('#compactModeTrigger'),menu=$('#compactModeMenu');if(!e.target.closest('.mode-picker'))return;if(e.key==='Escape'&&!menu.hidden){e.preventDefault();closeModeMenu();trigger.focus({preventScroll:true});return}if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();if(menu.hidden)openModeMenu();const options=[...menu.querySelectorAll('button')];if(!options.length)return;const i=options.indexOf(document.activeElement),next=e.key==='Home'?0:e.key==='End'?options.length-1:e.key==='ArrowDown'?(i+1)%options.length:(i<=0?options.length-1:i-1);options[next].focus({preventScroll:true})}});
 document.addEventListener('click',async e=>{if(!e.target.closest('.mode-picker'))closeModeMenu();let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(b.id==='compactModeTrigger'){if($('#compactModeMenu').hidden)openModeMenu();else closeModeMenu();return}if(d.modeOption){selectTab(cat,d.modeOption);$('#compactModeTrigger').focus({preventScroll:true});return}
+if(d.module){selectModule(d.module);return}
 if(d.parts){$('#doseParts').value=d.parts;refresh();return}
-if(d.weightUnit){const old=get('weightU'),unit=d.weightUnit;if(old!==unit){const w=$('#weight');if(w.value!==''){const v=Number(w.value)*(old==='kg'?1000:0.001);if(Number.isFinite(v))w.value=Number(v.toPrecision(15));}$('#weightU').value=unit;refresh();}return}
+if(d.weightAdd){try{$('#weight').value=addWeightGrams(get('weight'),get('weightU'),d.weightAdd);$('#status').textContent='';refresh()}catch(err){$('#status').textContent=err.message}return}
+if(d.animals){try{$('#animalCount').value=addAnimalCount(get('animalCount'),d.animals,animalActive);animalActive=true;$('#status').textContent='';refresh()}catch(err){$('#status').textContent=err.message}return}
+
 if(d.pct){let u=percentUnit(),id=tool==='powder'?'c':'c2';if(u){$('#'+id).value=d.pct;$('#'+id+'U').value=u;refresh()}return}if(d.stockx){$('#c1').value=d.stockx;$('#c1U').value='×';$('#c2').value=1;$('#c2U').value='×';refresh();return}if(d.cat){selectTab(d.cat);return}if(d.tool){selectTab(cat,d.tool);return}if(d.id){if(d.id==='v'){try{const next=addVolume(get('v'),get('vU'),d.val,d.unit,volumeActive);$('#v').value=next.value;$('#vU').value=next.unit;volumeActive=true}catch(err){$('#status').textContent=err.message;return}}else if(d.id==='n'){try{$('#n').value=addFactor(get('n'),d.val,factorActive);factorActive=true}catch(err){$('#status').textContent=err.message;return}}else{$('#'+d.id).value=d.val;if(d.unitid)$('#'+d.unitid).value=d.unit}$('#status').textContent='';refresh();return}
 if(d.remove!==undefined){qrows=readRows();qrows.splice(+d.remove,1);renderRows();refresh();return}
 if(d.open!==undefined){let x=recipes()[+d.open];if(isRecipe(x))selectTab(x.cat,x.tool,x.params);return}
 if(d.delete!==undefined){let a=recipes();if(confirm('删除该配方？')){a.splice(+d.delete,1);if(persist(a))renderSaved()}return}
 switch(b.id){case 'clearFactor':$('#n').value='0';factorActive=true;$('#status').textContent='';refresh();break;case 'clearVolume':$('#v').value='0';volumeActive=true;$('#status').textContent='';refresh();break;case 'addrow':qrows=readRows();qrows.push({name:'',v:0});renderRows();refresh();break;case 'reset':delete drafts[cat+':'+tool];render();break;case 'save':save();break;case 'copy':try{await navigator.clipboard.writeText(lastText);$('#status').textContent='已复制'}catch{let t=document.createElement('textarea');t.value=lastText;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();$('#status').textContent=ok?'已复制':'复制失败，请手动选择结果'}break;case 'export':download(JSON.stringify(recipes(),null,2));break;case 'import':$('#file').click();break}});
-document.addEventListener('input',e=>{if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;refresh()}});
-document.addEventListener('change',async e=>{if(e.target.id==='file'){try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a)||!a.every(isRecipe))throw Error('备份格式不适用于 V1.1');if(confirm('导入 '+a.length+' 项配方到当前收藏？'))if(persist([...recipes(),...a]))renderSaved()}catch(err){alert(err.message||'导入失败')}return}if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;refresh()}});
+function convertWeightUnit(){const el=$('#weightU'),old=el.dataset.previousUnit,unit=el.value;if(old&&old!==unit){const w=$('#weight');if(w.value!==''){const v=Number(w.value)*(old==='kg'?1000:0.001);if(Number.isFinite(v))w.value=Number(v.toPrecision(15));}}el.dataset.previousUnit=unit}
+document.addEventListener('input',e=>{if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;if(e.target.id==='animalCount')animalActive=true;if(e.target.id==='weightU')convertWeightUnit();refresh()}});
+document.addEventListener('change',async e=>{if(e.target.id==='file'){try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a)||!a.every(isRecipe))throw Error('备份格式不适用于 V1.1');if(confirm('导入 '+a.length+' 项配方到当前收藏？'))if(persist([...recipes(),...a]))renderSaved()}catch(err){alert(err.message||'导入失败')}return}if(cat!=='saved'&&e.target.closest('#panel')){if(e.target.id==='v'||e.target.id==='vU')volumeActive=true;if(e.target.id==='n')factorActive=true;if(e.target.id==='animalCount')animalActive=true;if(e.target.id==='weightU')convertWeightUnit();refresh()}});
 render();
 // PWA installation and offline cache status. Calculation data never leaves the device.
 let installPrompt=null;
