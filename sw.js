@@ -1,13 +1,13 @@
 // LabCalc PWA: cache only the app shell and its three icons/manifest.
 // Do not cache authenticated redirects, unrelated pages, or user inputs.
-const CACHE='labcalc-app-1.5.7';
+const CACHE='labcalc-app-1.6.15';
 const scope=new URL(self.registration.scope);
 const root=new URL('./',scope).href;
 const files=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const assets=files.map(x=>new URL(x,scope).href);
 async function verifiedShell(response){
  if(!response.ok||response.redirected||new URL(response.url).origin!==scope.origin)return false;
- return (await response.clone().text()).includes('name="labcalc-shell" content="1.5.7"');
+ return (await response.clone().text()).includes('name="labcalc-shell" content="1.6.15"');
 }
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
